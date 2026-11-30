@@ -22,6 +22,10 @@ PORTAL_URL = "https://portal.goodlife-lending.com"
 PHONE = "402-770-7950"
 EMAIL = "josh@goodlife-lending.com"
 LASTMOD = "2026-11-12"
+# Content changes after LASTMOD. Every other sitemap URL keeps its previous date.
+SITEMAP_LASTMOD = {
+    "pre-qualify": "2026-11-30",
+}
 import hashlib
 CSS_VERSION = hashlib.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "site.css"), "rb").read()).hexdigest()[:8]  # cache-buster  # bump when content changes
 
@@ -110,24 +114,9 @@ DEFERRED_SURVEY = """<div class="survey-slot" data-survey style="min-height:520p
 })();
 </script>"""
 
-# Form "Loan Request" (used on /apply)
-LOAN_FORM_EMBED = """<iframe
-    src="https://api.leadconnectorhq.com/widget/form/XGMTCOitb0seEcEmT0dB"
-    class="ghl-embed"
-    style="width:100%;height:100%;border:none;border-radius:3px;min-height:1150px"
-    id="inline-XGMTCOitb0seEcEmT0dB"
-    data-layout="{'id':'INLINE'}"
-    data-trigger-type="alwaysShow"
-    data-trigger-value=""
-    data-activation-type="alwaysActivated"
-    data-activation-value=""
-    data-deactivation-type="neverDeactivate"
-    data-deactivation-value=""
-    data-form-name="Loan Request"
-    data-height="1150"
-    data-layout-iframe-id="inline-XGMTCOitb0seEcEmT0dB"
-    data-form-id="XGMTCOitb0seEcEmT0dB"
-    title="Loan Request"></iframe>"""
+# The GHL "Loan Request" form (XGMTCOitb0seEcEmT0dB) used to be embedded on
+# /apply. That page now redirects to the Lendr application, so the iframe is
+# gone: leaving it in would keep visitors on /apply instead of sending them on.
 
 # ---------------------------------------------------------------------------
 # Shared layout
@@ -280,17 +269,23 @@ def write(name, content):
         f.write(content)
 
 
-def redirect(name, target):
+def redirect(name, target, *, robots="noindex"):
     """GitHub Pages can't send 301s; this is an instant meta/JS redirect that
-    keeps query strings (UTMs, gclid, fbclid)."""
+    keeps query strings (UTMs, gclid, fbclid).
+
+    `target` is the URL used by the meta refresh and location.replace. A
+    root-relative target stays root-relative. An absolute target is used as-is
+    for the canonical link too.
+    """
+    canonical = target if target.startswith("http") else f"{DOMAIN}{target}"
     write(name, f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8" />
 <title>Redirecting…</title>
-<link rel="canonical" href="{DOMAIN}{target}" />
-<meta name="robots" content="noindex" />
+<link rel="canonical" href="{canonical}" />
+<meta name="robots" content="{robots}" />
 <meta http-equiv="refresh" content="0; url={target}" />
 <script>location.replace("{target}" + location.search + location.hash);</script>
-</head><body><p>This page has moved to <a href="{target}">{DOMAIN}{target}</a>.</p></body></html>
+</head><body><p>This page has moved to <a href="{target}">{canonical}</a>.</p></body></html>
 """)
 
 
@@ -671,11 +666,10 @@ def build_pages():
           <p class="mt-24"><a href="{APPLY_URL}" class="btn btn-gold">Start Your Full Application</a> &nbsp; <a href="/" class="btn btn-outline">Back to Home</a></p>
         </div>""", noindex=True)
 
-    # /apply: GHL "Loan Request" form (the Borrower Scorecard links here)
-    simple_page("apply", "Apply for a Hard Money Loan | Good Life Lending", "Request a fix-and-flip or hard money loan from Good Life Lending. Share the property, purchase price, loan amount and closing date.", "Apply Now",
-                f"""        <div class="card" style="max-width:760px;margin:0 auto;">
-          {LOAN_FORM_EMBED}
-        </div>""", embeds=True)
+    # /apply: immediate redirect to the Lendr application. No GHL Loan Request
+    # embed and no GHL external-tracking.js: the iframe would keep people here,
+    # and that script is parser-blocking, so either one would delay the redirect.
+    redirect("apply.html", APPLY_URL, robots="noindex, follow")
 
     # /pre-qualify: Borrower Scorecard, verbatim from the GHL custom code element
     simple_page("pre-qualify", "Do You Qualify for a Hard Money Loan? | Good Life Lending",
@@ -686,8 +680,9 @@ def build_pages():
     simple_page("terms", "Terms & Conditions | Good Life Lending", "Terms and conditions for using the Good Life Lending website and applying for a hard money or fix-and-flip loan.", "Terms &amp; Conditions", TERMS)
     simple_page("eula", "End-User License Agreement | Good Life Lending", seo["eula"]["description"], "End-User License Agreement", EULA)
 
-    # Old GHL URLs -> new homes
-    redirect("home.html", "/")
+    # Old GHL URLs -> new homes. /home must send people straight to the
+    # absolute homepage URL (meta refresh 0 + location.replace).
+    redirect("home.html", f"{DOMAIN}/")
     redirect("blog.html", "/hard-money-lenders-nebraska")
     redirect("watch-party.html", "/")
     redirect("watch_party_110626.html", "/")
@@ -709,11 +704,11 @@ def build_pages():
 
     urls = ["", "hard-money-lenders-nebraska", "omaha-hard-money-lenders", "lincoln-hard-money-lenders",
             "grand-island-hard-money-lenders", "kearney-hard-money-lenders", "columbus-hard-money-lenders",
-            "norfolk-hard-money-lenders", "beatrice-hard-money-lenders", "pre-qualify", "apply",
+            "norfolk-hard-money-lenders", "beatrice-hard-money-lenders", "pre-qualify",
             "nebraska-fix-and-flip-loan-guide", "recently-funded", "portal-login",
             "privacy-policy", "terms", "eula"]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-          + "".join(f"  <url><loc>{DOMAIN}/{u}</loc><lastmod>{LASTMOD}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+          + "".join(f"  <url><loc>{DOMAIN}/{u}</loc><lastmod>{SITEMAP_LASTMOD.get(u, LASTMOD)}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
     write("CNAME", "goodlife-lending.com\n")
     write(".nojekyll", "")
