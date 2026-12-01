@@ -23,13 +23,9 @@ PHONE = "402-770-7950"
 
 # Google Ads website conversion "Outbound click"
 # (customer 137-636-3680, conversion action 7412375253).
-# Paste ONLY the label from Google Ads:
-# Goals > Conversions > Outbound click > Tag setup > Use Google tag.
-# The snippet send_to looks like AW-17759696515/<label>. This constant is the
-# only place to paste it. Then run: python3 src/build.py
-# Do not invent a label. While this is still the placeholder, no conversion ping is sent.
+# send_to is AW-17759696515/9U0HCNW9v84bEIPtvZRC. This constant is the only place the label lives.
 GOOGLE_ADS_ID = "AW-17759696515"
-OUTBOUND_CLICK_LABEL = "PASTE_OUTBOUND_CLICK_LABEL"
+OUTBOUND_CLICK_LABEL = "9U0HCNW9v84bEIPtvZRC"
 EMAIL = "josh@goodlife-lending.com"
 LASTMOD = "2026-11-12"
 import hashlib
@@ -102,7 +98,7 @@ def _outbound_send_to():
 def outbound_click_script():
     send_to = json.dumps(_outbound_send_to())
     placeholder = json.dumps(_OUTBOUND_LABEL_PLACEHOLDER)
-    return f"""<!-- Google Ads conversion: Outbound click. Paste the label into OUTBOUND_CLICK_LABEL in src/build.py, then rebuild. -->
+    return f"""<!-- Google Ads conversion: Outbound click. Label is OUTBOUND_CLICK_LABEL in src/build.py. -->
 <script>
 (function () {{
   var sendTo = {send_to};
