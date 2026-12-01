@@ -20,13 +20,23 @@ APPLY_URL = "https://portal.goodlife-lending.com/goodlifelending/application"
 POF_URL = "https://portal.goodlife-lending.com/goodlifelending/proof-of-funds"
 PORTAL_URL = "https://portal.goodlife-lending.com"
 PHONE = "402-770-7950"
+
+# Google Ads website conversion "Outbound click"
+# (customer 137-636-3680, conversion action 7412375253).
+# send_to is AW-17759696515/9U0HCNW9v84bEIPtvZRC. This constant is the only place the label lives.
+GOOGLE_ADS_ID = "AW-17759696515"
+OUTBOUND_CLICK_LABEL = "9U0HCNW9v84bEIPtvZRC"
 EMAIL = "josh@goodlife-lending.com"
 LASTMOD = "2026-12-01"
 import hashlib
 CSS_VERSION = hashlib.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "site.css"), "rb").read()).hexdigest()[:8]  # cache-buster  # bump when content changes
 
 # ---------------------------------------------------------------------------
-# Tracking: copied verbatim from GHL > GLL Basic Site > Settings > Tracking code
+# Tracking, on every real page. GA4, GTM, Search Console and the Meta pixel
+# are the GHL tracking snippet. The Outbound click conversion is a separate
+# script (OUTBOUND_CLICK_SCRIPT). It uses this same gtag() and does not add
+# an Ads config, because config sends an Ads page view even with
+# send_page_view set to false.
 # ---------------------------------------------------------------------------
 HEAD_TRACKING = """<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-235FJNCR9P"></script>
@@ -70,6 +80,57 @@ BODY_CLOSE_TRACKING = """<script
 src="https://link.msgsndr.com/js/external-tracking.js"
 data-tracking-id="tk_0595e86fcd384fb7b19104d3b74e73a8">
 </script>"""
+
+# Fires the Google Ads "Outbound click" conversion on http(s) links that leave
+# this site. portal.goodlife-lending.com (Apply, proof of funds, the Lendr
+# portal) counts as outbound: it is a different host. tel: and mailto: do not.
+# Same click listener does not call preventDefault, so GTM's existing
+# click_apply_now, click_to_call and click_proof_of_funds tags still run.
+_OUTBOUND_LABEL_PLACEHOLDER = "PASTE_OUTBOUND_CLICK_LABEL"
+
+def _outbound_send_to():
+    label = (OUTBOUND_CLICK_LABEL or "").strip()
+    prefix = GOOGLE_ADS_ID + "/"
+    if label.startswith(prefix):
+        label = label[len(prefix):].strip()
+    return prefix + label
+
+def outbound_click_script():
+    send_to = json.dumps(_outbound_send_to())
+    placeholder = json.dumps(_OUTBOUND_LABEL_PLACEHOLDER)
+    return f"""<!-- Google Ads conversion: Outbound click. Label is OUTBOUND_CLICK_LABEL in src/build.py. -->
+<script>
+(function () {{
+  var sendTo = {send_to};
+  var placeholder = {placeholder};
+  var label = sendTo.slice(sendTo.lastIndexOf("/") + 1);
+  if (!label || label === placeholder) return;
+  var siteHosts = {{"goodlife-lending.com": 1, "www.goodlife-lending.com": 1}};
+  siteHosts[location.hostname.toLowerCase()] = 1;
+  function fire(e) {{
+    if (e.button !== 0 && e.button !== 1) return;
+    var el = e.target && e.target.closest && e.target.closest("a[href]");
+    if (!el) return;
+    var href = el.getAttribute("href");
+    if (!href) return;
+    var url;
+    try {{ url = new URL(href, location.href); }} catch (err) {{ return; }}
+    if (url.protocol !== "http:" && url.protocol !== "https:") return;
+    if (siteHosts[url.hostname.toLowerCase()]) return;
+    if (typeof gtag !== "function") return;
+    gtag("event", "conversion", {{
+      "send_to": sendTo,
+      "value": 1.0,
+      "currency": "USD",
+      "transport_type": "beacon"
+    }});
+  }}
+  document.addEventListener("click", fire, true);
+  document.addEventListener("auxclick", fire, true);
+}})();
+</script>"""
+
+OUTBOUND_CLICK_SCRIPT = outbound_click_script()
 
 # ---------------------------------------------------------------------------
 # GHL embeds (standard inline embed codes). These submit straight into GHL, so
@@ -268,6 +329,7 @@ def page(path, title, description, body, *, canonical=None, extra_head="", ld=No
 {FOOTER}
 
 {FORM_EMBED_JS if embeds else ''}
+{OUTBOUND_CLICK_SCRIPT}
 {BODY_CLOSE_TRACKING}
 </body>
 </html>
