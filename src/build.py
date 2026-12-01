@@ -21,7 +21,7 @@ POF_URL = "https://portal.goodlife-lending.com/goodlifelending/proof-of-funds"
 PORTAL_URL = "https://portal.goodlife-lending.com"
 PHONE = "402-770-7950"
 EMAIL = "josh@goodlife-lending.com"
-LASTMOD = "2026-11-12"
+LASTMOD = "2026-12-01"
 import hashlib
 CSS_VERSION = hashlib.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "site.css"), "rb").read()).hexdigest()[:8]  # cache-buster  # bump when content changes
 
@@ -206,6 +206,7 @@ FOOTER = f"""  <footer role="contentinfo">
         <p>
           Good Life Lending is a private lender. Loans are subject to credit approval, cash requirements, and deal quality review. This website does not constitute a commitment to lend. Terms and conditions apply.
         </p>
+        <p class="footer-disclosure">Good Life Lending LLC provides business-purpose loans secured by non-owner-occupied investment real estate only. We do not make consumer, personal, or owner-occupied loans. Loan terms, rates, and fees vary by project and are subject to underwriting and approval. Mailing address: PO Box 5206, Lincoln, NE 68505. Phone: {PHONE}.</p>
       </div>
     </div>
   </footer>"""
