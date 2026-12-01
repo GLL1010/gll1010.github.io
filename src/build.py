@@ -206,6 +206,7 @@ FOOTER = f"""  <footer role="contentinfo">
         <p>
           Good Life Lending is a private lender. Loans are subject to credit approval, cash requirements, and deal quality review. This website does not constitute a commitment to lend. Terms and conditions apply.
         </p>
+        <p class="footer-disclosure">Good Life Lending LLC provides business-purpose loans secured by non-owner-occupied investment real estate only. We do not make consumer, personal, or owner-occupied loans. Loan terms, rates, and fees vary by project and are subject to underwriting and approval. Mailing address: PO Box 5206, Lincoln, NE 68505. Phone: {PHONE}.</p>
       </div>
     </div>
   </footer>"""
