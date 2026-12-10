@@ -474,7 +474,7 @@ def market_page(slug, place, seo):
     body = f"""  <header class="page-hero">
     <div class="container">
       <p class="hero-eyebrow">Fix and Flip Loan Experts</p>
-      <h1>{"Nebraska Fix &amp; Flip Loans" if place == "Nebraska" else "Hard Money Lenders " + place}</h1>
+      <h1>{"Nebraska Hard Money Lender for Fix and Flip and Rental Investors" if place == "Nebraska" else "Hard Money Lenders " + place}</h1>
       <p>{e(cc["intro"])}</p>
     </div>
   </header>
