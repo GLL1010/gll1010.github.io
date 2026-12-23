@@ -19,7 +19,8 @@ DOMAIN = "https://goodlife-lending.com"
 APPLY_URL = "https://portal.goodlife-lending.com/goodlifelending/application"
 POF_URL = "https://portal.goodlife-lending.com/goodlifelending/proof-of-funds"
 PORTAL_URL = "https://portal.goodlife-lending.com"
-PHONE = "402-770-7950"
+PHONE = "(402) 770-7950"
+PHONE_TEL = "402-770-7950"
 
 # Google Ads website conversion "Outbound click"
 # (customer 137-636-3680, conversion action 7412375253).
@@ -27,7 +28,7 @@ PHONE = "402-770-7950"
 GOOGLE_ADS_ID = "AW-17759696515"
 OUTBOUND_CLICK_LABEL = "9U0HCNW9v84bEIPtvZRC"
 EMAIL = "josh@goodlife-lending.com"
-LASTMOD = "2026-12-01"
+LASTMOD = "2026-12-23"
 import hashlib
 CSS_VERSION = hashlib.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "site.css"), "rb").read()).hexdigest()[:8]  # cache-buster  # bump when content changes
 
@@ -200,7 +201,8 @@ NAV = f"""  <nav aria-label="Main navigation">
       </a>
       <ul class="nav-links" role="list">
         <li><a href="/#why-gll">Why GLL</a></li>
-        <li><a href="/#how-it-works">How It Works</a></li>
+        <li><a href="/loan-terms-faq">Loan Terms</a></li>
+        <li><a href="/deal-spotlights">Deal Spotlights</a></li>
         <li><a href="/pre-qualify">Do You Qualify?</a></li>
         <li><a href="{PORTAL_URL}">Borrower/Investor Portal</a></li>
         <li><a href="{APPLY_URL}" class="btn btn-primary nav-cta">Apply Now</a></li>
@@ -233,6 +235,8 @@ FOOTER = f"""  <footer role="contentinfo">
           <ul>
             <li><a href="/#areas">Where We Lend</a></li>
             <li><a href="/recently-funded">Recently Funded</a></li>
+            <li><a href="/deal-spotlights">Deal Spotlights</a></li>
+            <li><a href="/loan-terms-faq">Loan Terms &amp; FAQ</a></li>
             <li><a href="/nebraska-fix-and-flip-loan-guide">Fix &amp; Flip Loan Guide</a></li>
             <li><a href="/#faq">FAQ</a></li>
             <li><a href="/#contact">Contact</a></li>
@@ -362,6 +366,119 @@ def read(name):
         return f.read()
 
 
+ORG_SAME_AS = [
+    "https://www.instagram.com/good_life_lending",
+    "https://www.facebook.com/goodlifelending",
+    "https://www.linkedin.com/company/goodlifelending",
+]
+ORG_ADDRESS = {
+    "@type": "PostalAddress",
+    "postOfficeBoxNumber": "PO Box 5206",
+    "streetAddress": "PO Box 5206",
+    "addressLocality": "Lincoln",
+    "addressRegion": "NE",
+    "postalCode": "68505",
+    "addressCountry": "US",
+}
+ORG_AREA_SERVED = [
+    {"@type": "State", "name": "Nebraska"},
+    {"@type": "City", "name": "Lincoln, NE"},
+    {"@type": "City", "name": "Omaha, NE"},
+]
+
+
+def _is_org(node):
+    t = node.get("@type")
+    types = t if isinstance(t, list) else [t]
+    return any(x in ("FinancialService", "LocalBusiness", "Organization") for x in types)
+
+
+def enrich_org_schema(ld):
+    """Keep FinancialService / LocalBusiness blocks consistent across the site."""
+    if ld is None:
+        return ld
+    if isinstance(ld, list):
+        for item in ld:
+            enrich_org_schema(item)
+        return ld
+    if isinstance(ld, dict) and "@graph" in ld:
+        for node in ld["@graph"]:
+            enrich_org_schema(node)
+        return ld
+    if isinstance(ld, dict) and _is_org(ld):
+        ld["@type"] = ["FinancialService", "LocalBusiness"]
+        ld["foundingDate"] = "2019"
+        ld["telephone"] = PHONE
+        ld["address"] = dict(ORG_ADDRESS)
+        ld["sameAs"] = list(ORG_SAME_AS)
+        served = ld.get("areaServed")
+        names = []
+        if isinstance(served, list):
+            for item in served:
+                names.append(item.get("name") if isinstance(item, dict) else str(item))
+        elif isinstance(served, dict):
+            names.append(served.get("name", ""))
+        elif isinstance(served, str):
+            names.append(served)
+        blob = " ".join(names)
+        if "Nebraska" not in blob or "Lincoln" not in blob or "Omaha" not in blob:
+            ld["areaServed"] = list(ORG_AREA_SERVED) + (
+                served if isinstance(served, list) else ([served] if served else [])
+            )
+        desc = ld.get("description") or ""
+        if "long-term rental" not in desc.lower():
+            ld["description"] = (desc.rstrip(".") + ". Good Life Lending does not offer long-term rental loans.").strip()
+    return ld
+
+
+def llms_txt():
+    return """# Good Life Lending
+
+> Direct hard money lender based in Lincoln, Nebraska. Founded 2019. Business-purpose loans for real estate investors in Lincoln, Omaha, and across Nebraska: fix and flip, BRRRR purchase and rehab, and ground-up construction case by case. Good Life Lending does not offer long-term rental loans, owner-occupied loans, or consumer loans.
+
+Good Life Lending funds Nebraska investment property deals in as little as 5 days from approval to funding. Requirements are decent credit, real cash in the deal, and a solid opportunity. Credit check is a soft pull only. The process is 100% digital.
+
+## Loan terms
+
+- Purpose: Business and investment purpose only (fix and flip, BRRRR purchase and rehab, ground-up construction case by case)
+- Does not finance: Long-term rental loans, owner-occupied loans, or consumer loans
+- Leverage: Up to 90% of purchase price + 100% of rehab costs, capped at 70% ARV (After Repair Value)
+- Interest rate: 18%, interest-only payments (60-day minimum interest)
+- Term: 6 months; 90-day extension available for 1 point ($1,000 minimum)
+- Origination fee: 1 point ($1,000 minimum)
+- Draw fee: $250 per rehab draw
+- Credit check: Soft credit pull only
+- Construction / land: Ground-up construction considered case by case; land equity toward down payment considered case by case; experienced builders may act as their own GC case by case
+- Brokers: Works with commercial brokers (including non-NMLS); broker fee protection available as an optional add-on (up to 2% paid at closing)
+
+Terms are subject to underwriting and approval. This file is a summary, not a commitment to lend.
+
+## Contact
+
+- Phone: (402) 770-7950
+- Website: https://goodlife-lending.com/
+- Mailing address: PO Box 5206, Lincoln, NE 68505
+- Facebook: https://www.facebook.com/goodlifelending
+
+## Key pages
+
+- [Home](https://goodlife-lending.com/)
+- [Nebraska fix and flip loans](https://goodlife-lending.com/hard-money-lenders-nebraska)
+- [Omaha](https://goodlife-lending.com/omaha-hard-money-lenders)
+- [Lincoln](https://goodlife-lending.com/lincoln-hard-money-lenders)
+- [Grand Island](https://goodlife-lending.com/grand-island-hard-money-lenders)
+- [Kearney](https://goodlife-lending.com/kearney-hard-money-lenders)
+- [Columbus](https://goodlife-lending.com/columbus-hard-money-lenders)
+- [Norfolk](https://goodlife-lending.com/norfolk-hard-money-lenders)
+- [Beatrice](https://goodlife-lending.com/beatrice-hard-money-lenders)
+- [Loan Terms & FAQ](https://goodlife-lending.com/loan-terms-faq)
+- [Deal Spotlights](https://goodlife-lending.com/deal-spotlights)
+- [Recently Funded](https://goodlife-lending.com/recently-funded)
+- [Nebraska Fix and Flip Loan Guide](https://goodlife-lending.com/nebraska-fix-and-flip-loan-guide)
+"""
+
+
+
 # ---------------------------------------------------------------------------
 # Pages
 # ---------------------------------------------------------------------------
@@ -391,7 +508,7 @@ def lending_map_section():
       <div class="container">
         <p class="section-eyebrow center">Where We Lend</p>
         <h2 id="areas-heading" class="section-title center">Hard Money Loans Across Nebraska</h2>
-        <p class="section-lead center" style="margin-left:auto;margin-right:auto;">Good Life Lending is a direct private lender based in Lincoln. Every dot below is a Nebraska town where we've funded a fix-and-flip, bridge or rental loan. The bigger the dot, the more deals we've done there.</p>
+        <p class="section-lead center" style="margin-left:auto;margin-right:auto;">Good Life Lending is a direct private lender based in Lincoln. Every dot below is a Nebraska town where we've funded a fix-and-flip or BRRRR purchase and rehab loan. The bigger the dot, the more deals we've done there. We do not offer long-term rental loans.</p>
         <div class="map-stats">
           <div><strong>{len(towns)}</strong><span>Nebraska communities</span></div>
           <div><strong>Omaha to Scottsbluff</strong><span>Statewide reach</span></div>
@@ -427,18 +544,19 @@ def build_home():
     schema = json.loads(read("home-schema.json"))
     faqs = re.findall(r'<details class="faq-item"><summary><h3>(.*?)</h3></summary><p>(.*?)</p></details>', body, re.S)
     for node in schema["@graph"]:
-        if node["@type"] == "FinancialService":
+        if _is_org(node):
             node["image"] = f"{DOMAIN}/assets/img/og-image.jpg"
             node["areaServed"] = [{"@type": "State", "name": "Nebraska"}] + [
                 {"@type": "City", "name": f"{c}, NE"} for c in
                 ["Omaha", "Lincoln", "Bellevue", "Grand Island", "Kearney", "Fremont", "Hastings", "Norfolk"]]
+            enrich_org_schema(node)
         if node["@type"] == "FAQPage":  # must match the FAQs visitors actually see
-            node["mainEntity"] = [{"@type": "Question", "name": H.unescape(q.strip()),
-                                   "acceptedAnswer": {"@type": "Answer", "text": H.unescape(" ".join(a.split()))}}
+            node["mainEntity"] = [{"@type": "Question", "name": H.unescape(re.sub(r"<[^>]+>", "", q).strip()),
+                                   "acceptedAnswer": {"@type": "Answer", "text": H.unescape(" ".join(re.sub(r"<[^>]+>", "", a).split()))}}
                                   for q, a in faqs]
     write("index.html", page(
         "", "Nebraska Hard Money Lender | Lincoln & Omaha | Good Life Lending",
-        "Direct Nebraska hard money lender. Fix-and-flip, bridge and rental loans in Omaha, Lincoln and statewide, funded in as little as 5 days.",
+        "Direct Nebraska hard money lender. Fix-and-flip and BRRRR purchase and rehab loans in Omaha, Lincoln and statewide, funded in as little as 5 days. We do not offer long-term rental loans.",
         body, ld=schema, embeds=False,
         og_title="Good Life Lending | Hard Money Loans That Close in as Little as 5 Days",
         og_description="Fast, character-based hard money lending for Nebraska real estate investors. We've been on the borrower side, and we know how to say yes to the right deals."))
@@ -474,7 +592,7 @@ def market_page(slug, place, seo):
     body = f"""  <header class="page-hero">
     <div class="container">
       <p class="hero-eyebrow">Fix and Flip Loan Experts</p>
-      <h1>{"Nebraska Hard Money Lender for Fix and Flip and Rental Investors" if place == "Nebraska" else "Hard Money Lenders " + place}</h1>
+      <h1>{"Nebraska Hard Money Lender for Fix and Flip Investors" if place == "Nebraska" else "Hard Money Lenders " + place}</h1>
       <p>{e(cc["intro"])}</p>
     </div>
   </header>
@@ -537,7 +655,7 @@ def market_page(slug, place, seo):
             <li>A simple, 100% digital process</li>
             <li>Flexible underwriting that focuses on the property and your strategy</li>
             <li>Local expertise in {place} real estate markets</li>
-            <li>Direct private lenders: no brokers, no delays</li>
+            <li>Direct private lender that also works with commercial brokers</li>
           </ul>
           <p class="section-lead" style="margin-bottom:0;"><strong>When you need a {place} hard money lender who can deliver, Good Life Lending is the partner you can count on.</strong></p>
           <a href="#quote" class="btn btn-gold mt-24">Get An Instant Quote</a>
@@ -563,11 +681,11 @@ def market_page(slug, place, seo):
             <li>Quick draws for renovation</li>
             <li>Support from a team that understands the {place} investment landscape</li>
           </ul>
-          <p style="color:var(--muted);">Whether you’re flipping a home in Omaha, updating a rental in Lincoln, or renovating a distressed property anywhere in the state, we fund projects of all sizes.</p>
+          <p style="color:var(--muted);">Whether you’re flipping a home in Omaha, buying and rehabbing a Lincoln property you plan to refinance later, or renovating a distressed house anywhere in the state, we fund business-purpose investment projects. We do not offer long-term rental loans.</p>
         </div>
         <div>
           <h2 class="section-title">What We Look For in Every {place} Deal</h2>
-          <p style="color:var(--muted);">Every deal is different, so we don't publish one-size-fits-all terms. Here's what we look at instead:</p>
+          <p style="color:var(--muted);">Current loan terms are on our <a href="/loan-terms-faq">Loan Terms &amp; FAQ</a> page. Every deal is still reviewed on its own. Here's what we look at:</p>
           <ul class="checklist">
             <li>Decent credit</li>
             <li>Real cash in the deal</li>
@@ -600,9 +718,9 @@ def market_page(slug, place, seo):
       <div class="container">
         <h2 class="section-title">Recently Closed Deals</h2>
         <div class="deal-grid">
-          <article class="deal-card"><img src="/assets/img/deal-brrrr.jpg" width="843" height="524" alt="Rental property funded by Good Life Lending" loading="lazy" /><p>We don't only fund fix and flips. We also help people acquire rentals. This borrower is going to BRRR this property, ideal leaving no cash into the deal.</p></article>
+          <article class="deal-card"><img src="/assets/img/deal-brrrr.jpg" width="843" height="524" alt="Investment property funded by Good Life Lending for a BRRRR rehab" loading="lazy" /><p>We fund fix and flips and BRRRR purchase and rehab. This borrower is rehabbing the property, then plans to refinance the long-term hold with another lender. We do not offer long-term rental loans.</p></article>
           <article class="deal-card"><img src="/assets/img/deal-facelift.jpg" width="750" height="1000" alt="Vacant house being renovated with Good Life Lending financing" loading="lazy" /><p>This poor house was a vacant, outdated disaster. But this borrower's a design whiz and is going to give it a serious facelift, dragging it out of the dark ages and into the present.</p></article>
-          <article class="deal-card"><img src="/assets/img/deal-lincoln-ranch.jpg" width="514" height="540" alt="Ranch home in northeast Lincoln funded by Good Life Lending" loading="lazy" /><p>Just funded this NE Lincoln ranch! Our borrower used our private funds to close fast, and now they’re gearing up to refinance and turn it into a long-term rental. Smart move!</p></article>
+          <article class="deal-card"><img src="/assets/img/deal-lincoln-ranch.jpg" width="514" height="540" alt="Ranch home in northeast Lincoln funded by Good Life Lending" loading="lazy" /><p>We funded this northeast Lincoln ranch so the borrower could close fast and start the rehab. After the work, they planned to refinance the long-term rental with another lender.</p></article>
         </div>
       </div>
     </section>
@@ -679,6 +797,7 @@ def market_page(slug, place, seo):
                          ('"areaServed": "Omaha, NE"', '"areaServed": "Nebraska"'), ("across Omaha and Nebraska", "across Nebraska")]:
             txt = txt.replace(old, new)
         ld = json.loads(txt)
+    enrich_org_schema(ld)
     write(f"{slug}.html", page(slug, seo["title"], seo["description"], body, ld=[ld, crumbs, faq_ld], embeds=True))
 
 
@@ -724,7 +843,7 @@ def build_pages():
     for slug, city in NEW_CITIES:
         market_page(slug, city, {
             "title": f"Hard Money Lenders {city}, NE | Fix & Flip Loans",
-            "description": f"Looking for hard money lenders in {city}, NE? Good Life Lending funds fix & flip and rental loans fast, in as little as 5 days from approval.",
+            "description": f"Looking for hard money lenders in {city}, NE? Good Life Lending funds fix & flip and BRRRR purchase and rehab loans fast, in as little as 5 days from approval.",
             "ld": city_ld(slug, city)})
 
     # /thank-you: the Instant Quote survey redirects here (hard-coded in GHL)
@@ -773,11 +892,13 @@ def build_pages():
     urls = ["", "hard-money-lenders-nebraska", "omaha-hard-money-lenders", "lincoln-hard-money-lenders",
             "grand-island-hard-money-lenders", "kearney-hard-money-lenders", "columbus-hard-money-lenders",
             "norfolk-hard-money-lenders", "beatrice-hard-money-lenders", "pre-qualify", "apply",
-            "nebraska-fix-and-flip-loan-guide", "recently-funded", "portal-login",
+            "nebraska-fix-and-flip-loan-guide", "loan-terms-faq", "deal-spotlights",
+            "recently-funded", "portal-login",
             "privacy-policy", "terms", "eula"]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{DOMAIN}/{u}</loc><lastmod>{LASTMOD}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
+    write("llms.txt", llms_txt())
     write("CNAME", "goodlife-lending.com\n")
     write(".nojekyll", "")
 
@@ -897,5 +1018,8 @@ if __name__ == "__main__":
     build_pages()
     import extra_pages
     extra_pages.build_extra({"page": page, "write": write, "DOMAIN": DOMAIN, "APPLY_URL": APPLY_URL,
-                             "POF_URL": POF_URL, "PORTAL_URL": PORTAL_URL, "EMAIL": EMAIL})
+                             "POF_URL": POF_URL, "PORTAL_URL": PORTAL_URL, "EMAIL": EMAIL,
+                             "PHONE": PHONE, "enrich_org_schema": enrich_org_schema,
+                             "ORG_ADDRESS": ORG_ADDRESS, "ORG_SAME_AS": ORG_SAME_AS,
+                             "ORG_AREA_SERVED": ORG_AREA_SERVED})
     print("Built:", sorted(f for f in os.listdir(OUT) if f.endswith(".html")))
