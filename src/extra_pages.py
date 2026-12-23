@@ -1,7 +1,8 @@
-"""Extra pages: portal login, Nebraska fix & flip guide, recently funded deals.
+"""Extra pages: portal login, Nebraska fix & flip guide, recently funded deals,
+loan terms & FAQ, and deal spotlights.
 
-Brand rules: Josh's voice, no rates or loan terms, no superlatives, no em dashes,
-no office visits, no borrower names or addresses.
+Brand rules: Josh's voice, no superlatives, no em dashes, no office visits,
+no borrower names or addresses. Verified loan terms live on /loan-terms-faq.
 """
 import json, os, datetime, html as H
 
@@ -65,7 +66,8 @@ def portal_login(ctx):
   </main>"""
     write("portal-login.html", page("portal-login", "Borrower & Investor Portal Login | Good Life Lending",
                                     "Log in to the Good Life Lending borrower and investor portal to manage your loan, draws, documents and payments.",
-                                    body, ld=[_crumbs(D, "portal-login", "Portal Login")]))
+                                    body, ld=[_org_ld(ctx, f"{D}/portal-login", "Good Life Lending borrower and investor portal login."),
+                                              _crumbs(D, "portal-login", "Portal Login")]))
 
 
 # ---------------------------------------------------------------------------
@@ -101,7 +103,7 @@ def guide(ctx):
         </nav>
         <article class="prose guide-body">
           <h2 id="what">What is a fix and flip loan?</h2>
-          <p>A fix and flip loan is short-term financing for buying a property that needs work, renovating it, and then selling it or refinancing it into a rental. Instead of a 30-year mortgage, it's built for a project that lasts months, not decades.</p>
+          <p>A fix and flip loan is short-term financing for buying a property that needs work, renovating it, and then selling it or refinancing it. Instead of a 30-year mortgage, it's built for a project that lasts months, not decades. If you refinance and keep the house as a rental, that long-term loan comes from another lender. Good Life Lending does not offer long-term rental loans.</p>
           <p>Most fix and flip loans cover two things: the purchase and the renovation. The purchase money funds at closing. The renovation money is usually held back and released in draws as the work gets done and verified.</p>
 
           <h2 id="vs-bank">Hard money vs. a bank loan</h2>
@@ -163,7 +165,7 @@ def guide(ctx):
             <li>Having no backup plan if the house doesn't sell as fast as you hoped.</li>
             <li>Waiting to line up financing until after you're under contract. Get pre-qualified first so you can close fast.</li>
           </ul>
-          <p>See what real deals look like on our <a href="/recently-funded">recently funded page</a>, or check where you stand with our <a href="/pre-qualify">60-second qualification check</a>.</p>
+          <p>See current terms on our <a href="/loan-terms-faq">Loan Terms &amp; FAQ</a> page, real deals on <a href="/deal-spotlights">Deal Spotlights</a> and <a href="/recently-funded">Recently Funded</a>, or check where you stand with our <a href="/pre-qualify">60-second qualification check</a>.</p>
 
           <h2 id="faq">Fix and flip loan FAQs</h2>
           <div class="faq-list" style="margin:16px 0 0;">
@@ -187,8 +189,11 @@ def guide(ctx):
     article = {"@context": "https://schema.org", "@type": "Article", "headline": "Nebraska Fix & Flip Loan Guide",
                "description": desc, "url": f"{D}/{slug}", "author": {"@type": "Person", "name": "Josh Nix"},
                "publisher": {"@type": "Organization", "name": "Good Life Lending", "logo": {"@type": "ImageObject", "url": f"{D}/assets/img/logo.png"}},
-               "datePublished": "2026-11-12", "dateModified": "2026-11-12", "image": f"{D}/assets/img/og-image.jpg"}
-    write(f"{slug}.html", page(slug, title, desc, body, ld=[article, _faq_ld(GUIDE_FAQS), _crumbs(D, slug, "Nebraska Fix & Flip Loan Guide")]))
+               "datePublished": "2026-11-12", "dateModified": "2026-12-23", "image": f"{D}/assets/img/og-image.jpg"}
+    write(f"{slug}.html", page(slug, title, desc, body, ld=[
+        article, _faq_ld(GUIDE_FAQS),
+        _org_ld(ctx, f"{D}/{slug}", "Good Life Lending guide to Nebraska fix and flip loans."),
+        _crumbs(D, slug, "Nebraska Fix & Flip Loan Guide")]))
 
 
 # ---------------------------------------------------------------------------
@@ -225,7 +230,7 @@ def recently_funded(ctx):
 {chr(10).join(cards)}
         </div>
         <p class="map-note" style="margin-top:24px;">Purchase and renovation figures come from our loan records; sale prices as recorded at payoff. Every deal is different, and past results don't guarantee future ones.</p>
-        <p style="margin-top:20px;">Flipping in {", ".join(towns[:-1])} or {towns[-1]}? See our <a href="/nebraska-fix-and-flip-loan-guide"><strong>Nebraska fix and flip loan guide</strong></a> or <a href="/hard-money-lenders-nebraska"><strong>Nebraska fix and flip loans</strong></a>.</p>
+        <p style="margin-top:20px;">Flipping in {", ".join(towns[:-1])} or {towns[-1]}? See our <a href="/deal-spotlights"><strong>deal spotlights</strong></a>, <a href="/nebraska-fix-and-flip-loan-guide"><strong>Nebraska fix and flip loan guide</strong></a> or <a href="/hard-money-lenders-nebraska"><strong>Nebraska fix and flip loans</strong></a>.</p>
       </div>
     </section>
 
@@ -242,10 +247,174 @@ def recently_funded(ctx):
   </main>"""
     write(f"{slug}.html", page(slug, "Recently Funded Fix & Flip Deals in Nebraska | Good Life Lending",
                                "Real Nebraska fix and flip deals funded by Good Life Lending: purchase price, renovation and sale price. Towns only, no borrower details.",
-                               body, ld=[_crumbs(D, slug, "Recently Funded")]))
+                               body, ld=[
+                                   _org_ld(ctx, f"{D}/{slug}", "Recently funded Nebraska fix and flip deals from Good Life Lending."),
+                                   _crumbs(D, slug, "Recently Funded")]))
+
+
+def _org_ld(ctx, url, description):
+    ld = {
+        "@context": "https://schema.org",
+        "@type": ["FinancialService", "LocalBusiness"],
+        "@id": "https://goodlife-lending.com/#organization",
+        "name": "Good Life Lending",
+        "url": url,
+        "foundingDate": "2019",
+        "telephone": ctx["PHONE"],
+        "email": ctx["EMAIL"],
+        "address": ctx["ORG_ADDRESS"],
+        "areaServed": ctx["ORG_AREA_SERVED"],
+        "sameAs": ctx["ORG_SAME_AS"],
+        "description": description,
+    }
+    enrich = ctx.get("enrich_org_schema")
+    return enrich(ld) if enrich else ld
+
+
+LOAN_FAQS = [
+    ("What are Good Life Lending loan terms?",
+     "Business-purpose loans only. Leverage is up to 90% of purchase price plus 100% of rehab costs, capped at 70% of after-repair value. The rate is 18%, interest-only, with 60-day minimum interest. The term is 6 months. Origination is 1 point ($1,000 minimum). Each rehab draw has a $250 fee. A 90-day extension is available for 1 point ($1,000 minimum)."),
+    ("How much leverage do you offer, and is there an ARV cap?",
+     "Up to 90% of the purchase price plus 100% of rehab costs, capped at 70% of after-repair value (ARV)."),
+    ("How fast can you close?",
+     "As little as 5 days from approval to funding. Title and appraisal timing can move that a little."),
+    ("Do you do a hard credit pull?",
+     "No. We use a soft credit pull only. We still look at credit, along with the cash in the deal and the opportunity."),
+    ("What is the draw fee?",
+     "$250 per rehab draw."),
+    ("Can I extend the loan?",
+     "Yes. A 90-day extension is available for 1 point, with a $1,000 minimum."),
+    ("Do you offer rental loans or owner-occupied loans?",
+     "No. We do not offer long-term rental loans, owner-occupied loans, or consumer loans. All loans are for business and investment purposes only."),
+    ("Do you fund ground-up construction?",
+     "Case by case. Land equity toward the down payment is also considered case by case. Experienced builders may act as their own general contractor case by case."),
+    ("Do you fund BRRRR purchase and rehab?",
+     "Yes. We can fund the purchase and rehab. If you keep the property as a rental, you refinance the long-term loan with another lender. We do not offer that long-term rental loan."),
+    ("Do you work with brokers?",
+     "Yes. We work with commercial brokers, including non-NMLS brokers. Broker fee protection is an optional add-on, up to 2% paid at closing."),
+    ("Where do you lend in Nebraska?",
+     "Lincoln, Omaha, and across Nebraska. We do not lend outside Nebraska right now."),
+]
+
+
+def loan_terms_faq(ctx):
+    page, write, D = ctx["page"], ctx["write"], ctx["DOMAIN"]
+    slug = "loan-terms-faq"
+    title = "Loan Terms & FAQ | Good Life Lending"
+    desc = "Good Life Lending loan terms and FAQs for Nebraska investors: leverage, 70% ARV cap, 18% interest-only, 6-month term, fees, soft credit pull, and what we do not finance."
+    rows = [
+        ("Purpose", "Business and investment only: fix and flip, BRRRR purchase and rehab, and ground-up construction case by case. No long-term rental loans, no owner-occupied loans, and no consumer loans."),
+        ("Leverage", "Up to 90% of purchase price + 100% of rehab costs, capped at 70% ARV (After Repair Value)"),
+        ("Interest rate", "18%, interest-only payments (60-day minimum interest)"),
+        ("Term", "6 months; 90-day extension available for 1 point ($1,000 minimum)"),
+        ("Origination fee", "1 point ($1,000 minimum)"),
+        ("Draw fee", "$250 per rehab draw"),
+        ("Credit check", "Soft credit pull only"),
+        ("Construction / land", "Ground-up construction considered case by case; land equity toward down payment considered case by case; experienced builders may act as their own GC case by case"),
+        ("Brokers", "Works with commercial brokers (including non-NMLS); broker fee protection available as an optional add-on (up to 2% paid at closing)"),
+        ("Closing speed", "As little as 5 days from approval to funding"),
+        ("Service area", "Lincoln, Omaha, and across Nebraska"),
+    ]
+    table = "\n".join(
+        f'            <tr><td>{H.escape(k)}</td><td>{H.escape(v)}</td></tr>' for k, v in rows)
+    body = _hero("Loan Terms &amp; FAQ",
+                 "Plain answers on how our loans work. Every deal is still subject to underwriting. This page is not a commitment to lend.",
+                 "For Nebraska Investors") + f"""
+  <main>
+    <section>
+      <div class="container">
+        <p class="section-eyebrow">Current terms</p>
+        <h2 class="section-title">Loan Terms Summary</h2>
+        <p class="section-lead">These are the terms we use for business-purpose investor loans in Nebraska. If a deal is a fit, we'll confirm the numbers for that property before you commit.</p>
+        <div class="terms-wrap">
+          <table class="terms-table">
+            <tbody>
+{table}
+            </tbody>
+          </table>
+        </div>
+        <p class="map-note">We look for decent credit, real cash in the deal, and a solid opportunity. We do not fund everyone.</p>
+      </div>
+    </section>
+
+    <section id="faq" style="background:var(--bg-light);">
+      <div class="container">
+        <p class="section-eyebrow">Common Questions</p>
+        <h2 class="section-title">Loan Terms FAQs</h2>
+        <div class="faq-list">
+{_faq_html(LOAN_FAQS)}
+        </div>
+        <p style="margin-top:24px;">Have a deal to talk through? Call <a href="tel:+14027707950"><strong>{H.escape(ctx["PHONE"])}</strong></a> or <a href="/#contact"><strong>get an instant quote</strong></a>.</p>
+      </div>
+    </section>
+
+    <section id="cta">
+      <div class="container">
+        <h2>Ready to Talk About a Deal?</h2>
+        <p>Tell us about the property and your plan. If it works, we'll move fast. If it doesn't, we'll tell you why.</p>
+        <div class="cta-group">
+          <a href="{ctx['APPLY_URL']}" class="btn btn-gold">Apply for a Loan</a>
+          <a href="/#contact" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.4);">Get a Quote</a>
+        </div>
+      </div>
+    </section>
+  </main>"""
+    write(f"{slug}.html", page(slug, title, desc, body, ld=[
+        _org_ld(ctx, f"{D}/{slug}", "Good Life Lending publishes current business-purpose loan terms for Nebraska real estate investors."),
+        _faq_ld(LOAN_FAQS),
+        _crumbs(D, slug, "Loan Terms & FAQ"),
+    ]))
+
+
+def deal_spotlights(ctx):
+    page, write, D = ctx["page"], ctx["write"], ctx["DOMAIN"]
+    slug = "deal-spotlights"
+    title = "Deal Spotlights | Funded Nebraska Projects | Good Life Lending"
+    desc = "Recent Nebraska fix and flip projects funded by Good Life Lending. Towns and project notes only, never borrower names or street addresses."
+    body = _hero("Deal Spotlights",
+                 "A closer look at recent Nebraska projects we funded. We share the town and the work, never the borrower or the street address.",
+                 "Funded Projects") + f"""
+  <main>
+    <section>
+      <div class="container">
+        <div class="spotlight-grid">
+          <article class="spotlight-card">
+            <p class="section-eyebrow">Omaha Fix &amp; Flip</p>
+            <h2 class="section-title">Omaha Fix &amp; Flip</h2>
+            <p>Good Life Lending closed a $200,000 fix and flip loan in Omaha in December 2026. Within 16 days of closing, the investor cleared the house, painted the interior, and sanded the hardwood floors to keep the rehab moving on schedule.</p>
+            <p>This is a short-term purchase and rehab loan. The investor's plan is to finish the work and sell or refinance, not to hold a long-term rental loan with us.</p>
+          </article>
+          <article class="spotlight-card">
+            <p class="section-eyebrow">Nebraska City Fix &amp; Flip</p>
+            <h2 class="section-title">Nebraska City Fix &amp; Flip</h2>
+            <p>This was a single-family fix and flip in Nebraska City, NE, financed with Good Life Lending purchase and rehab funds. The investor bought the house, completed a full rehab, and sold it.</p>
+            <p>After rehab, closing costs, realtor fees, and interest, the investor cleared roughly $45,000. Every deal is different, and past results don't guarantee future ones.</p>
+          </article>
+        </div>
+        <p class="map-note" style="margin-top:24px;">Towns and project notes only. We never publish borrower names or street addresses. For sold flips with purchase, renovation, and sale numbers, see <a href="/recently-funded">Recently Funded</a>.</p>
+      </div>
+    </section>
+
+    <section id="cta">
+      <div class="container">
+        <h2>Working on a Nebraska Flip?</h2>
+        <p>Tell us about the property and your plan. We fund in as little as 5 days from approval.</p>
+        <div class="cta-group">
+          <a href="{ctx['APPLY_URL']}" class="btn btn-gold">Apply for a Loan</a>
+          <a href="/loan-terms-faq" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.4);">See Loan Terms</a>
+        </div>
+      </div>
+    </section>
+  </main>"""
+    write(f"{slug}.html", page(slug, title, desc, body, ld=[
+        _org_ld(ctx, f"{D}/{slug}", "Good Life Lending shares town-level spotlights of funded Nebraska fix and flip projects."),
+        _crumbs(D, slug, "Deal Spotlights"),
+    ]))
 
 
 def build_extra(ctx):
     portal_login(ctx)
     guide(ctx)
     recently_funded(ctx)
+    loan_terms_faq(ctx)
+    deal_spotlights(ctx)

@@ -2,15 +2,16 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "FinancialService",
+        "@type": ["FinancialService", "LocalBusiness"],
         "@id": "https://goodlife-lending.com/#organization",
         "name": "Good Life Lending",
         "url": "https://goodlife-lending.com",
         "logo": "https://goodlife-lending.com/assets/img/logo.png",
-        "description": "Good Life Lending provides fast, character-based hard money loans for real estate investors. We specialize in fix-and-flip financing that can close in as little as 5 days.",
+        "description": "Good Life Lending is a Lincoln, Nebraska hard money lender founded in 2019. We fund business-purpose fix and flip loans and BRRRR purchase and rehab for real estate investors, in as little as 5 days from approval. We do not offer long-term rental loans.",
         "slogan": "Experience Opportunity",
+        "foundingDate": "2019",
         "email": "josh@goodlife-lending.com",
-        "telephone": "402-770-7950",
+        "telephone": "(402) 770-7950",
         "address": {
           "@type": "PostalAddress",
           "postOfficeBoxNumber": "PO Box 5206",
@@ -27,14 +28,16 @@
         "knowsAbout": [
           "Hard Money Lending",
           "Fix and Flip Loans",
+          "BRRRR Purchase and Rehab",
           "Private Money Lending",
           "Real Estate Investment Financing",
           "Bridge Loans"
         ],
-        "areaServed": {
-          "@type": "Country",
-          "name": "United States"
-        },
+        "areaServed": [
+          {"@type": "State", "name": "Nebraska"},
+          {"@type": "City", "name": "Lincoln, NE"},
+          {"@type": "City", "name": "Omaha, NE"}
+        ],
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": "Loan Products",
@@ -44,15 +47,15 @@
               "itemOffered": {
                 "@type": "Service",
                 "name": "Fix and Flip Loans",
-                "description": "Short-term hard money loans for real estate investors buying and rehabbing properties."
+                "description": "Short-term hard money loans for real estate investors buying and rehabbing properties. Business purpose only."
               }
             },
             {
               "@type": "Offer",
               "itemOffered": {
                 "@type": "Service",
-                "name": "Bridge Loans for Investors",
-                "description": "Fast bridge financing to capitalize on time-sensitive real estate opportunities."
+                "name": "BRRRR Purchase and Rehab",
+                "description": "Short-term purchase and rehab financing for investors who plan to refinance the long-term hold with another lender. Good Life Lending does not offer long-term rental loans."
               }
             },
             {
@@ -100,7 +103,7 @@
             "name": "What types of loans does Good Life Lending offer?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "We specialize in fix-and-flip loans, bridge loans for investors, and private money lending for real estate investment properties."
+              "text": "We fund business-purpose fix and flip loans and BRRRR purchase and rehab. Ground-up construction is case by case. We do not offer long-term rental loans, owner-occupied loans, or consumer loans."
             }
           },
           {

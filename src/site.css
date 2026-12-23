@@ -749,6 +749,7 @@
     @media (max-width: 480px) {
       .values-grid { grid-template-columns: 1fr 1fr; }
       .footer-grid { grid-template-columns: 1fr; }
+      .terms-table td:first-child { width: 38%; }
     }
 
     /* ===== ADDED FOR MULTI-PAGE SITE ===== */
@@ -780,9 +781,15 @@
     .checklist li { display: flex; gap: 10px; color: var(--muted); font-size: 15px; }
     .checklist li::before { content: '✓'; color: var(--orange); font-weight: 800; }
 
+    .terms-wrap { overflow-x: auto; margin: 16px 0 8px; }
     .terms-table { width: 100%; border-collapse: collapse; margin: 16px 0; }
-    .terms-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 15px; }
+    .terms-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 15px; vertical-align: top; }
     .terms-table td:first-child { font-weight: 700; color: var(--navy); width: 42%; }
+    .spotlight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .spotlight-card { background: var(--white); border: 1px solid var(--border); border-radius: 18px; padding: 28px; box-shadow: var(--shadow); }
+    .spotlight-card .section-title { font-size: 24px; margin-bottom: 12px; }
+    .spotlight-card p { color: var(--muted); font-size: 15px; line-height: 1.7; margin-bottom: 12px; }
+    .spotlight-card p:last-child { margin-bottom: 0; }
 
     .review-grid, .deal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-top: 32px; }
     .review-card { background: var(--bg-light); border-radius: 12px; padding: 28px; }
