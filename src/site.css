@@ -83,6 +83,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      max-width: 1180px;
+      gap: 16px;
     }
 
     .nav-logo {
@@ -97,15 +99,16 @@
     .nav-links {
       list-style: none;
       display: flex;
-      gap: 32px;
+      gap: 16px;
       align-items: center;
     }
 
     .nav-links a {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--text);
       transition: color 0.15s;
+      white-space: nowrap;
     }
     .nav-links a:hover { color: var(--navy); text-decoration: none; }
 
@@ -1071,4 +1074,36 @@
     @media (max-width: 900px) {
       .guide { grid-template-columns: 1fr; gap: 24px; }
       .guide-toc { position: static; }
+    }
+
+    /* ===== AEO ANSWER BLOCKS AND CALCULATOR ===== */
+    .answer-section { background: var(--bg-light); }
+    .answer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 8px; }
+    .answer-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 22px; box-shadow: var(--shadow); }
+    .answer-card h3 { font-size: 16px; margin-bottom: 8px; color: var(--navy); }
+    .answer-card p { color: var(--muted); font-size: 15px; line-height: 1.65; margin: 0; }
+    .related-links { margin-top: 20px; color: var(--muted); font-size: 15px; }
+    .related-links a { font-weight: 700; }
+    .calc-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+    .calc-form { display: flex; flex-direction: column; gap: 14px; }
+    .calc-form label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700; color: var(--navy); }
+    .calc-form input[type="number"] { font: inherit; font-weight: 600; color: var(--text); padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 10px; }
+    .calc-check { flex-direction: row !important; align-items: center; gap: 10px !important; font-weight: 600 !important; color: var(--text) !important; }
+    .calc-check input { width: 18px; height: 18px; }
+    .calc-dl { margin: 8px 0 0; }
+    .calc-dl > div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .calc-dl dt { color: var(--muted); font-size: 14px; }
+    .calc-dl dd { margin: 0; font-weight: 800; color: var(--navy); white-space: nowrap; }
+    .calc-total dt, .calc-total dd { color: var(--text); font-size: 16px; }
+    .calc-flag { background: var(--orange-light); color: var(--navy); border-radius: 10px; padding: 12px 14px; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+    @media (max-width: 900px) {
+      .answer-grid, .calc-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 1100px) {
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: 12px; }
+    }
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .nav-mobile-cta { display: inline-flex !important; padding: 9px 16px; font-size: 13px; }
     }

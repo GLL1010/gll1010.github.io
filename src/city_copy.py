@@ -30,6 +30,9 @@ CITY_COPY = {
             ("What do I need to qualify?", "Decent credit, real cash in the deal and a solid opportunity. We look at the whole picture: who you are, what the deal looks like and whether the numbers make sense."),
             ("How is a hard money loan different from a bank loan?", "Speed and flexibility. Banks often take 25–40+ days and decide mostly on paperwork. We can fund in as little as 5 days from approval and weigh the deal and the borrower together."),
             ("Do you offer long-term rental loans in Nebraska?", "No. We do not offer long-term rental loans, owner-occupied loans or consumer loans. We fund business-purpose fix and flip loans and BRRRR purchase and rehab. If you plan to keep the property as a rental, you refinance the long-term loan with another lender after the work is done."),
+            ("What are Good Life Lending loan terms for Nebraska investors?", "Business-purpose loans only. Leverage is up to 90% of purchase price plus 100% of rehab costs, capped at 70% of after-repair value. The rate is 18%, interest-only, with 60-day minimum interest. The term is 6 months. Origination is 1 point ($1,000 minimum). Each rehab draw has a $250 fee. Credit check is a soft pull only. Funding can happen in as little as 5 days from approval."),
+            ("How much does a hard money loan cost in Nebraska?", "Cost depends on the loan amount, hold time and number of rehab draws. Typical pieces are 1 point origination ($1,000 minimum), 18% interest-only payments, $250 per rehab draw, and an optional 90-day extension for 1 point ($1,000 minimum). Use the Nebraska hard money loan calculator for an estimate, then confirm numbers on a specific deal."),
+            ("Do you fund Nebraska BRRRR or ground-up construction loans?", "We fund the buy and rehab phases of a BRRRR project. We do not offer the long-term rental loan after refinance. Ground-up construction is considered case by case, including land equity toward the down payment and whether an experienced builder can act as their own GC."),
         ],
     },
     "omaha-hard-money-lenders": {
@@ -51,6 +54,10 @@ CITY_COPY = {
             ("Do you lend in Council Bluffs or elsewhere in Iowa?", "Not right now. We fund deals in Nebraska only, so that's Omaha, Bellevue, Papillion, La Vista and the rest of the metro on the Nebraska side of the river."),
             ("Can you fund an Omaha flip that needs a big rehab?", "Yes, as long as the numbers work. We finance the purchase and the renovation and fund rehab draws as the work gets done. What matters is the after-repair value, your budget and your plan."),
             ("How fast can you close in Omaha?", "As little as 5 days from approval to funding. Title and appraisal timing can move that a little, but we work hard not to be the holdup."),
+            ("What are the loan terms for an Omaha hard money loan?", "Same terms we use statewide: up to 90% of purchase plus 100% of rehab, capped at 70% ARV. Rate is 18%, interest-only, with 60-day minimum interest. Term is 6 months. Origination is 1 point ($1,000 minimum). Draw fee is $250. Soft credit pull only. Business-purpose loans only."),
+            ("Do you offer long-term rental loans in Omaha?", "No. We do not offer long-term rental loans, owner-occupied loans or consumer loans. We can fund an Omaha fix and flip or the buy and rehab phases of a BRRRR project. If you keep the house as a rental, you refinance that long-term loan with another lender."),
+            ("Do you do a hard credit pull for Omaha investors?", "No. We use a soft credit pull only. We still look at credit, along with the cash in the deal and the opportunity."),
+            ("Can I estimate Omaha loan costs before I apply?", "Yes. Use the Nebraska hard money loan calculator with your purchase price, rehab budget, ARV, hold time and expected draws. The result is an estimate, not a commitment to lend."),
         ],
     },
     "lincoln-hard-money-lenders": {
@@ -72,6 +79,9 @@ CITY_COPY = {
             ("Are you a local Lincoln lender?", "Yes. Good Life Lending is based in Lincoln and lends directly. We also work with commercial brokers. Everything happens online and over the phone, so there's no office to come to."),
             ("Do you fund long-term rental loans near UNL?", "No. We do not offer long-term rental loans. We can fund a short-term purchase and rehab if the deal works. If you plan to keep the house as a rental, you refinance that long-term loan with another lender after the work is done."),
             ("Can a first-time investor get a fix-and-flip loan in Lincoln?", "Yes. We work with people on their first or second flip. We need to see decent credit, real cash in the deal and a property that makes sense."),
+            ("What are the loan terms for a Lincoln hard money loan?", "Up to 90% of purchase plus 100% of rehab, capped at 70% ARV. Rate is 18%, interest-only, with 60-day minimum interest. Term is 6 months, with a 90-day extension available for 1 point ($1,000 minimum). Origination is 1 point ($1,000 minimum). Draw fee is $250. Soft credit pull only. Funding in as little as 5 days from approval."),
+            ("Do you fund ground-up construction in Lincoln?", "Case by case. Land equity toward the down payment is also considered case by case. Experienced builders may act as their own general contractor case by case. These are business-purpose residential projects, not owner-occupied construction loans."),
+            ("Do you do a hard credit pull in Lincoln?", "No. We use a soft credit pull only. Decent credit is still one of the three things we look for, along with real cash in the deal and a solid opportunity."),
         ],
     },
     "grand-island-hard-money-lenders": {
@@ -93,6 +103,9 @@ CITY_COPY = {
             ("Do you lend outside Grand Island?", "Yes. We lend throughout Nebraska, including Hastings, Kearney, Central City, Aurora and the smaller towns in between."),
             ("Is a small-town deal too small for you?", "It depends on the deal, not the zip code. Tell us about the property and your numbers, and we'll give you a straight answer."),
             ("Do I need to meet with you in person?", "No. Our process is 100% digital, so it works the same in Grand Island as it does in Omaha."),
+            ("What are the loan terms for a Grand Island hard money loan?", "Up to 90% of purchase plus 100% of rehab, capped at 70% ARV. Rate is 18%, interest-only, with 60-day minimum interest. Term is 6 months. Origination is 1 point ($1,000 minimum). Draw fee is $250. Soft credit pull only. Business-purpose only. Funding in as little as 5 days from approval."),
+            ("Do you offer long-term rental loans in Grand Island?", "No. We do not offer long-term rental loans, owner-occupied loans or consumer loans. We fund fix and flip loans and BRRRR purchase and rehab. If you keep the property, you refinance the long-term loan with another lender."),
+            ("How fast can you fund a Grand Island flip?", "As little as 5 days from approval to funding. Title and appraisal timing can move that a little. The process is 100% digital, so you do not need to come to Lincoln."),
         ],
     },
     "kearney-hard-money-lenders": {
