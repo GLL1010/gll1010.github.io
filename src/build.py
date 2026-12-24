@@ -557,6 +557,7 @@ def build_home():
         "", "Nebraska Hard Money Lender | Lincoln & Omaha | Good Life Lending",
         "Direct Nebraska hard money lender. Fix-and-flip and BRRRR purchase and rehab loans in Omaha, Lincoln and statewide, funded in as little as 5 days. We do not offer long-term rental loans.",
         body, ld=schema, embeds=False,
+        extra_head='  <meta name="msvalidate.01" content="BDE2699E9E440438C1C20D0E64BF4C64" />\n',
         og_title="Good Life Lending | Hard Money Loans That Close in as Little as 5 Days",
         og_description="Fast, character-based hard money lending for Nebraska real estate investors. We've been on the borrower side, and we know how to say yes to the right deals."))
 
