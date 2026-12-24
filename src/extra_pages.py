@@ -1,8 +1,10 @@
 """Extra pages: portal login, Nebraska fix & flip guide, recently funded deals,
-loan terms & FAQ, and deal spotlights.
+loan terms & FAQ, deal spotlights, loan cost calculator, BRRRR loans, and
+ground-up construction loans.
 
 Brand rules: Josh's voice, no superlatives, no em dashes, no office visits,
-no borrower names or addresses. Verified loan terms live on /loan-terms-faq.
+no borrower names or addresses. Verified loan terms are published on
+/loan-terms-faq, llms.txt, and the Wave 2 AEO pages that need exact answers.
 """
 import json, os, datetime, html as H
 
@@ -76,18 +78,41 @@ GUIDE_FAQS = [
     ("How much cash do I need for a fix and flip loan?", "It depends on the deal. We require real cash in every deal, and we'll tell you exactly what yours needs up front, before you're committed."),
     ("Do you lend outside Omaha and Lincoln?", "Yes. We fund deals across Nebraska, from Omaha and Lincoln to Columbus, Norfolk, Beatrice, Kearney, Grand Island and Scottsbluff."),
     ("Do you lend outside Nebraska?", "Not right now. We fund deals in Nebraska only."),
+    ("What are Good Life Lending fix and flip loan terms in Nebraska?", "Business-purpose loans only. Leverage is up to 90% of purchase price plus 100% of rehab costs, capped at 70% of after-repair value. The rate is 18%, interest-only, with 60-day minimum interest. The term is 6 months. Origination is 1 point ($1,000 minimum). Each rehab draw has a $250 fee. Credit check is a soft pull only."),
+    ("How fast can a Nebraska fix and flip loan fund?", "As little as 5 days from approval to funding. Title and appraisal timing can move that a little."),
 ]
 
 
 def guide(ctx):
     page, write, D = ctx["page"], ctx["write"], ctx["DOMAIN"]
     slug = "nebraska-fix-and-flip-loan-guide"
-    title = "Nebraska Fix and Flip Loan Guide | Good Life Lending"
-    desc = "How fix and flip loans work in Nebraska: what lenders look for, what to have ready, the process from offer to payoff, and mistakes to avoid."
+    title = "Nebraska Fix and Flip Loans Explained | 5-Day Funding"
+    desc = "How Nebraska fix and flip loans work: up to 90% of purchase plus 100% of rehab, capped at 70% ARV. Soft credit pull, business-purpose only, funding in as little as 5 days."
     body = _hero("Nebraska Fix &amp; Flip Loan Guide",
                  "How hard money works in Nebraska, what lenders look for, what to have ready, and how the process runs from offer to payoff. Written by a lender who's been on the borrower side.",
                  "Investor Guide") + f"""
   <main>
+    <section id="answers" class="answer-section">
+      <div class="container">
+        <p class="section-eyebrow">Direct answers</p>
+        <h2 class="section-title">Nebraska fix and flip loan answers</h2>
+        <div class="answer-grid">
+          <article class="answer-card">
+            <h3>What the loan covers</h3>
+            <p>A short-term business-purpose loan for buying a property that needs work, renovating it, then selling or refinancing. Purchase money funds at closing. Rehab money is usually held back and released in draws.</p>
+          </article>
+          <article class="answer-card">
+            <h3>Current terms</h3>
+            <p>Up to 90% of purchase plus 100% of rehab, capped at 70% ARV. 18% interest-only, 60-day minimum interest, 6-month term. Origination 1 point ($1,000 minimum). $250 per rehab draw. Soft credit pull only.</p>
+          </article>
+          <article class="answer-card">
+            <h3>Speed and purpose</h3>
+            <p>Funding in as little as 5 days from approval. We do not offer long-term rental loans, owner-occupied loans, or consumer loans. If you refinance and keep the house, that long-term loan comes from another lender.</p>
+          </article>
+        </div>
+        <p class="related-links">See <a href="/loan-terms-faq">loan terms</a>, the <a href="/hard-money-loan-calculator">loan cost calculator</a>, <a href="/nebraska-brrrr-loans">BRRRR loans</a>, and <a href="/pre-qualify">the 60-second check</a>.</p>
+      </div>
+    </section>
     <section>
       <div class="container guide">
         <nav class="guide-toc" aria-label="In this guide">
@@ -165,7 +190,7 @@ def guide(ctx):
             <li>Having no backup plan if the house doesn't sell as fast as you hoped.</li>
             <li>Waiting to line up financing until after you're under contract. Get pre-qualified first so you can close fast.</li>
           </ul>
-          <p>See current terms on our <a href="/loan-terms-faq">Loan Terms &amp; FAQ</a> page, real deals on <a href="/deal-spotlights">Deal Spotlights</a> and <a href="/recently-funded">Recently Funded</a>, or check where you stand with our <a href="/pre-qualify">60-second qualification check</a>.</p>
+          <p>See current terms on our <a href="/loan-terms-faq">Loan Terms &amp; FAQ</a> page, estimate costs with the <a href="/hard-money-loan-calculator">loan cost calculator</a>, read about <a href="/nebraska-brrrr-loans">BRRRR loans</a> and <a href="/nebraska-ground-up-construction-loans">ground-up construction</a>, or check where you stand with our <a href="/pre-qualify">60-second qualification check</a>.</p>
 
           <h2 id="faq">Fix and flip loan FAQs</h2>
           <div class="faq-list" style="margin:16px 0 0;">
@@ -344,7 +369,7 @@ def loan_terms_faq(ctx):
         <div class="faq-list">
 {_faq_html(LOAN_FAQS)}
         </div>
-        <p style="margin-top:24px;">Have a deal to talk through? Call <a href="tel:+14027707950"><strong>{H.escape(ctx["PHONE"])}</strong></a> or <a href="/#contact"><strong>get an instant quote</strong></a>.</p>
+        <p style="margin-top:24px;">Have a deal to talk through? Call <a href="tel:+14027707950"><strong>{H.escape(ctx["PHONE"])}</strong></a> or <a href="/#contact"><strong>get an instant quote</strong></a>. You can also estimate costs on the <a href="/hard-money-loan-calculator"><strong>loan cost calculator</strong></a>, or read about <a href="/nebraska-brrrr-loans"><strong>BRRRR loans</strong></a> and <a href="/nebraska-ground-up-construction-loans"><strong>ground-up construction</strong></a>.</p>
       </div>
     </section>
 
@@ -412,9 +437,363 @@ def deal_spotlights(ctx):
     ]))
 
 
+def calculator(ctx):
+    page, write, D = ctx["page"], ctx["write"], ctx["DOMAIN"]
+    slug = "hard-money-loan-calculator"
+    title = "Nebraska Hard Money Loan Cost Calculator | Good Life Lending"
+    desc = "Estimate Good Life Lending hard money costs in Nebraska: max loan, origination, 18% interest-only payments, draw fees, and optional 90-day extension."
+    faqs = [
+        ("How much does a hard money loan cost in Nebraska?",
+         "On a sample Nebraska deal with a $180,000 purchase, $40,000 rehab, and $280,000 ARV, the 70% ARV cap limits the loan to $196,000. Estimated costs for a 5-month hold with 3 draws and no extension are $1,960 origination, $14,700 interest, and $750 in draw fees, for $17,410 in financing costs. Actual deals vary and are subject to underwriting."),
+        ("How is the max loan amount calculated?",
+         "The max loan is the lesser of 90% of purchase price plus 100% of rehab costs, or 70% of after-repair value. If 70% of ARV is lower, that cap is the binding limit and you bring more cash to closing."),
+        ("What interest rate and fees does the calculator use?",
+         "18% interest-only, with a 60-day (2-month) minimum interest charge. Origination is 1 point with a $1,000 minimum. Each rehab draw is $250. An optional 90-day extension is 1 point with a $1,000 minimum."),
+        ("Is the calculator a loan approval?",
+         "No. Results are estimates only. Every loan is subject to underwriting, cash requirements, and deal quality review. This is not a commitment to lend."),
+    ]
+    body = _hero("Nebraska Hard Money Loan Cost Calculator",
+                 "Estimate max loan amount, fees, and interest using Good Life Lending's current terms. Results are estimates, not a quote or a commitment to lend.",
+                 "Investor Tool") + f"""
+  <main>
+    <section>
+      <div class="container calc-layout">
+        <form class="card calc-form" id="loan-calculator" action="#" method="get">
+          <h2 class="section-title" style="font-size:24px;">Enter the deal</h2>
+          <label>Purchase price
+            <input type="number" id="purchase" name="purchase" min="0" step="1000" value="180000" inputmode="decimal" />
+          </label>
+          <label>Rehab budget
+            <input type="number" id="rehab" name="rehab" min="0" step="1000" value="40000" inputmode="decimal" />
+          </label>
+          <label>After repair value (ARV)
+            <input type="number" id="arv" name="arv" min="0" step="1000" value="280000" inputmode="decimal" />
+          </label>
+          <label>Expected hold time (months)
+            <input type="number" id="hold" name="hold" min="1" max="12" step="1" value="5" inputmode="numeric" />
+          </label>
+          <label>Number of rehab draws
+            <input type="number" id="draws" name="draws" min="0" max="20" step="1" value="3" inputmode="numeric" />
+          </label>
+          <label class="calc-check">
+            <input type="checkbox" id="extension" name="extension" />
+            Optional 90-day extension (1 point, $1,000 minimum)
+          </label>
+          <p class="map-note">Defaults match the worked example below. Hold time default is 5 months, inside a typical 4 to 6 month flip.</p>
+        </form>
+        <div class="card calc-results" aria-live="polite">
+          <h2 class="section-title" style="font-size:24px;">Estimated results</h2>
+          <p class="calc-flag" id="arv-flag" hidden>The 70% ARV cap is the binding limit on this deal. Max loan is lower than 90% of purchase plus rehab.</p>
+          <dl class="calc-dl">
+            <div><dt>Max loan amount</dt><dd id="out-loan">$0</dd></div>
+            <div><dt>Estimated cash needed at closing</dt><dd id="out-cash">$0</dd></div>
+            <div><dt>Origination fee</dt><dd id="out-orig">$0</dd></div>
+            <div><dt>Monthly interest-only payment</dt><dd id="out-monthly">$0</dd></div>
+            <div><dt>Total estimated interest</dt><dd id="out-interest">$0</dd></div>
+            <div><dt>Estimated rehab draw fees</dt><dd id="out-draws">$0</dd></div>
+            <div><dt>Optional 90-day extension fee</dt><dd id="out-ext">$0</dd></div>
+            <div class="calc-total"><dt>Total estimated financing cost</dt><dd id="out-total">$0</dd></div>
+          </dl>
+          <p class="map-note">Cash at closing is the purchase down payment plus origination. Title, insurance, and other closing costs are extra. Interest uses at least 2 months because of the 60-day minimum.</p>
+          <div class="cta-group" style="margin-top:20px;">
+            <a href="/pre-qualify" class="btn btn-gold">Do You Qualify?</a>
+            <a href="{ctx['APPLY_URL']}" class="btn btn-primary">Apply for a Loan</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="background:var(--bg-light);">
+      <div class="container prose" style="max-width:820px;">
+        <p class="section-eyebrow">Worked example</p>
+        <h2 class="section-title">Sample Nebraska deal, with the math written out</h2>
+        <p>This example uses a $180,000 purchase, a $40,000 rehab budget, and a $280,000 after-repair value. Hold time is 5 months. The investor expects 3 rehab draws and does not take the extension.</p>
+        <ul>
+          <li>90% of purchase plus rehab: 0.90 x $180,000 + $40,000 = $202,000</li>
+          <li>70% of ARV: 0.70 x $280,000 = $196,000</li>
+          <li>Max loan amount: the lesser of those two figures, so $196,000. The 70% ARV cap is the binding limit.</li>
+          <li>Purchase advance at closing: $196,000 minus the $40,000 rehab holdback = $156,000</li>
+          <li>Down payment: $180,000 minus $156,000 = $24,000</li>
+          <li>Origination: 1% of $196,000 = $1,960 (above the $1,000 minimum)</li>
+          <li>Estimated cash needed at closing: $24,000 + $1,960 = $25,960, plus title, insurance, and other closing costs</li>
+          <li>Monthly interest-only payment: $196,000 x 0.18 / 12 = $2,940</li>
+          <li>Total estimated interest for 5 months: $2,940 x 5 = $14,700. The 60-day minimum does not add extra interest here because the hold is longer than 2 months.</li>
+          <li>Rehab draw fees: 3 x $250 = $750</li>
+          <li>Extension fee: $0 in this example</li>
+          <li>Total estimated financing cost: $1,960 + $14,700 + $750 = $17,410</li>
+        </ul>
+        <p>Good Life Lending terms used here: up to 90% of purchase price + 100% of rehab costs, capped at 70% ARV; 18% interest-only with 60-day minimum interest; 6-month term; origination 1 point ($1,000 minimum); $250 per rehab draw; optional 90-day extension for 1 point ($1,000 minimum). Soft credit pull only. Business-purpose loans only. We do not offer long-term rental loans.</p>
+        <p>See the full term sheet on <a href="/loan-terms-faq">Loan Terms &amp; FAQ</a>, BRRRR purchase and rehab on <a href="/nebraska-brrrr-loans">Nebraska BRRRR loans</a>, or start with the <a href="/pre-qualify">60-second check</a>.</p>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <p class="section-eyebrow">Common Questions</p>
+        <h2 class="section-title">Calculator FAQs</h2>
+        <div class="faq-list">
+{_faq_html(faqs)}
+        </div>
+      </div>
+    </section>
+
+    <section id="cta">
+      <div class="container">
+        <h2>Want Numbers on a Real Deal?</h2>
+        <p>Send the property and your plan. If it works, we'll confirm terms. If it doesn't, we'll tell you why.</p>
+        <div class="cta-group">
+          <a href="/pre-qualify" class="btn btn-gold">Do You Qualify?</a>
+          <a href="{ctx['APPLY_URL']}" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.4);">Apply for a Loan</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+  (function () {{
+    function num(id) {{
+      var v = parseFloat(document.getElementById(id).value);
+      return isFinite(v) && v > 0 ? v : 0;
+    }}
+    function money(n) {{
+      return n.toLocaleString("en-US", {{ style: "currency", currency: "USD", maximumFractionDigits: 0 }});
+    }}
+    function calc() {{
+      var purchase = num("purchase");
+      var rehab = num("rehab");
+      var arv = num("arv");
+      var months = Math.max(num("hold"), 0);
+      var draws = Math.max(parseInt(document.getElementById("draws").value, 10) || 0, 0);
+      var extension = document.getElementById("extension").checked;
+      var leverageLoan = 0.90 * purchase + rehab;
+      var arvCap = 0.70 * arv;
+      var loan = Math.min(leverageLoan, arvCap);
+      if (loan < 0) loan = 0;
+      var arvBinds = arv > 0 && arvCap + 0.5 < leverageLoan;
+      var orig = loan > 0 ? Math.max(0.01 * loan, 1000) : 0;
+      var monthly = loan * 0.18 / 12;
+      var interestMonths = Math.max(months, 2);
+      var interest = monthly * interestMonths;
+      var drawFees = draws * 250;
+      var extFee = extension && loan > 0 ? Math.max(0.01 * loan, 1000) : 0;
+      var rehabHoldback = Math.min(rehab, loan);
+      var purchaseAdvance = Math.min(Math.max(loan - rehabHoldback, 0), 0.90 * purchase, purchase);
+      var cashDown = Math.max(purchase - purchaseAdvance, 0);
+      var cashClose = cashDown + orig;
+      var total = orig + interest + drawFees + extFee;
+      document.getElementById("arv-flag").hidden = !arvBinds;
+      document.getElementById("out-loan").textContent = money(loan);
+      document.getElementById("out-cash").textContent = money(cashClose);
+      document.getElementById("out-orig").textContent = money(orig);
+      document.getElementById("out-monthly").textContent = money(monthly);
+      document.getElementById("out-interest").textContent = money(interest);
+      document.getElementById("out-draws").textContent = money(drawFees);
+      document.getElementById("out-ext").textContent = money(extFee);
+      document.getElementById("out-total").textContent = money(total);
+    }}
+    ["purchase", "rehab", "arv", "hold", "draws", "extension"].forEach(function (id) {{
+      document.getElementById(id).addEventListener("input", calc);
+      document.getElementById(id).addEventListener("change", calc);
+    }});
+    document.getElementById("loan-calculator").addEventListener("submit", function (e) {{
+      e.preventDefault();
+      calc();
+    }});
+    calc();
+  }})();
+  </script>"""
+    write(f"{slug}.html", page(slug, title, desc, body, ld=[
+        _org_ld(ctx, f"{D}/{slug}", "Good Life Lending Nebraska hard money loan cost calculator using current business-purpose loan terms."),
+        _faq_ld(faqs),
+        _crumbs(D, slug, "Hard Money Loan Cost Calculator"),
+    ]))
+
+
+BRRRR_FAQS = [
+    ("Does Good Life Lending finance BRRRR deals in Nebraska?",
+     "Yes. We finance the buy and rehab phases of a BRRRR project. After the work is done, you refinance the long-term hold with another lender."),
+    ("Do you offer the long-term rental loan after a BRRRR rehab?",
+     "No. Good Life Lending does not offer long-term rental loans. We also do not offer owner-occupied loans or consumer loans."),
+    ("What terms apply to the buy and rehab phase?",
+     "Up to 90% of purchase price plus 100% of rehab costs, capped at 70% ARV. Rate is 18%, interest-only, with 60-day minimum interest. Term is 6 months. Soft credit pull only. Funding in as little as 5 days from approval."),
+    ("Do you do a hard credit pull on BRRRR loans?",
+     "No. We use a soft credit pull only. We still look at credit, along with the cash in the deal and the opportunity."),
+]
+
+
+def brrrr_loans(ctx):
+    page, write, D = ctx["page"], ctx["write"], ctx["DOMAIN"]
+    slug = "nebraska-brrrr-loans"
+    title = "Nebraska BRRRR Loans | Buy and Rehab Financing"
+    desc = "Good Life Lending finances the buy and rehab phases of Nebraska BRRRR projects. Up to 90% of purchase plus 100% of rehab, capped at 70% ARV. We do not offer long-term rental loans."
+    body = _hero("Nebraska BRRRR Loans",
+                 "We fund the buy and rehab phases of a BRRRR project. After the work, you refinance the long-term hold with another lender. We do not offer long-term rental loans.",
+                 "Buy and Rehab Financing") + f"""
+  <main>
+    <section id="answers" class="answer-section">
+      <div class="container">
+        <p class="section-eyebrow">Direct answers</p>
+        <h2 class="section-title">How BRRRR financing works here</h2>
+        <div class="answer-grid">
+          <article class="answer-card">
+            <h3>What we fund</h3>
+            <p>The Buy and Rehab phases. Up to 90% of purchase price + 100% of rehab costs, capped at 70% ARV. 6-month term. 18% interest-only. Soft credit pull only.</p>
+          </article>
+          <article class="answer-card">
+            <h3>What we do not fund</h3>
+            <p>Good Life Lending does not offer long-term rental loans. We also do not offer owner-occupied loans or consumer loans. The refinance after rehab is with another lender.</p>
+          </article>
+          <article class="answer-card">
+            <h3>Speed and credit</h3>
+            <p>Funding in as little as 5 days from approval. Credit check is a soft pull only. Requirements are still decent credit, real cash in the deal, and a solid opportunity.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container prose" style="max-width:820px;">
+        <h2 class="section-title">Buy, rehab, then refinance with another lender</h2>
+        <p>BRRRR stands for buy, rehab, rent, refinance, repeat. Good Life Lending can finance the first two steps on a Nebraska investment property: the purchase and the rehab. That loan is short-term and business-purpose. It is built to be paid off when you sell or refinance.</p>
+        <p>If the plan is to rent the house and hold it, the long-term rental loan comes from another lender after the rehab. We do not offer that loan. Saying that up front saves everyone time.</p>
+        <h2>Terms for the buy and rehab phase</h2>
+        <ul>
+          <li>Leverage: up to 90% of purchase price + 100% of rehab costs, capped at 70% ARV</li>
+          <li>Interest rate: 18%, interest-only payments (60-day minimum interest)</li>
+          <li>Term: 6 months; 90-day extension available for 1 point ($1,000 minimum)</li>
+          <li>Origination fee: 1 point ($1,000 minimum)</li>
+          <li>Draw fee: $250 per rehab draw</li>
+          <li>Credit check: soft credit pull only</li>
+          <li>Closing speed: as little as 5 days from approval to funding</li>
+        </ul>
+        <p>Every deal is still subject to underwriting. Terms can vary by project. This page is not a commitment to lend.</p>
+        <p>Estimate costs on the <a href="/hard-money-loan-calculator">loan cost calculator</a>, read the full <a href="/loan-terms-faq">loan terms</a>, or see town-level projects on <a href="/deal-spotlights">deal spotlights</a>.</p>
+      </div>
+    </section>
+
+    <section id="faq" style="background:var(--bg-light);">
+      <div class="container">
+        <p class="section-eyebrow">Common Questions</p>
+        <h2 class="section-title">BRRRR loan FAQs</h2>
+        <div class="faq-list">
+{_faq_html(BRRRR_FAQS)}
+        </div>
+      </div>
+    </section>
+
+    <section id="cta">
+      <div class="container">
+        <h2>Have a Nebraska BRRRR Deal?</h2>
+        <p>Tell us about the purchase and the rehab. If the buy and rehab phase is a fit, we'll move fast.</p>
+        <div class="cta-group">
+          <a href="{ctx['APPLY_URL']}" class="btn btn-gold">Apply for a Loan</a>
+          <a href="/pre-qualify" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.4);">Do You Qualify?</a>
+        </div>
+      </div>
+    </section>
+  </main>"""
+    write(f"{slug}.html", page(slug, title, desc, body, ld=[
+        _org_ld(ctx, f"{D}/{slug}", "Good Life Lending finances the buy and rehab phases of Nebraska BRRRR projects and does not offer long-term rental loans."),
+        _faq_ld(BRRRR_FAQS),
+        _crumbs(D, slug, "Nebraska BRRRR Loans"),
+    ]))
+
+
+GROUND_UP_FAQS = [
+    ("Does Good Life Lending fund ground-up construction in Nebraska?",
+     "Case by case. We evaluate ground-up construction loans in Nebraska individually. These are business-purpose residential projects, not owner-occupied or consumer construction loans."),
+    ("Can land equity count toward the down payment?",
+     "Case by case. We consider land equity toward the down payment on ground-up projects case by case."),
+    ("Can an experienced builder act as their own general contractor?",
+     "Case by case. Experienced builders may act as their own GC case by case."),
+    ("Do you do a hard credit pull on construction loans?",
+     "No. We use a soft credit pull only. We still look at credit, along with the cash in the deal and the opportunity."),
+    ("Do you offer long-term rental loans after construction?",
+     "No. Good Life Lending does not offer long-term rental loans, owner-occupied loans, or consumer loans."),
+]
+
+
+def ground_up_loans(ctx):
+    page, write, D = ctx["page"], ctx["write"], ctx["DOMAIN"]
+    slug = "nebraska-ground-up-construction-loans"
+    title = "Nebraska Ground-Up Construction Loans | Good Life Lending"
+    desc = "Good Life Lending evaluates Nebraska ground-up construction loans case by case. Land equity toward the down payment and borrower-as-GC are also case by case. Soft credit pull. Business-purpose only."
+    body = _hero("Nebraska Ground-Up Construction Loans",
+                 "We evaluate ground-up construction loans in Nebraska case by case. Land equity toward the down payment and experienced builders acting as their own GC are also case by case.",
+                 "Business-Purpose Construction") + f"""
+  <main>
+    <section id="answers" class="answer-section">
+      <div class="container">
+        <p class="section-eyebrow">Direct answers</p>
+        <h2 class="section-title">Ground-up construction answers</h2>
+        <div class="answer-grid">
+          <article class="answer-card">
+            <h3>Case by case</h3>
+            <p>Good Life Lending evaluates ground-up construction loans in Nebraska case by case. We look at the builder, the budget, the land, and the exit.</p>
+          </article>
+          <article class="answer-card">
+            <h3>Land equity and GC</h3>
+            <p>Land equity toward the down payment is considered case by case. Experienced builders may act as their own general contractor case by case.</p>
+          </article>
+          <article class="answer-card">
+            <h3>Purpose and credit</h3>
+            <p>Business-purpose residential projects only. Soft credit pull only. We do not offer owner-occupied construction loans, consumer loans, or long-term rental loans.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container prose" style="max-width:820px;">
+        <h2 class="section-title">What we review on a ground-up deal</h2>
+        <p>Ground-up is not a standard flip file. We look at the lot or land position, the plans and budget, the builder's experience, and how the project gets paid off. Some deals fit. Some do not. We'll tell you which.</p>
+        <ul>
+          <li>Ground-up construction: considered case by case</li>
+          <li>Land equity toward the down payment: considered case by case</li>
+          <li>Experienced builders acting as their own GC: considered case by case</li>
+          <li>Credit check: soft credit pull only</li>
+          <li>Purpose: business-purpose residential investment projects</li>
+          <li>Funding speed: as little as 5 days from approval, when the file is ready</li>
+        </ul>
+        <p>If a construction loan is approved, pricing and structure still follow underwriting. Current investor loan terms, including leverage, rate, fees, and the 6-month term, are on the <a href="/loan-terms-faq">Loan Terms &amp; FAQ</a> page. Construction draws and timelines can differ from a rehab, so we confirm those on the specific project.</p>
+        <p>We do not offer long-term rental loans after the build. If you plan to hold the finished property as a rental, that long-term loan comes from another lender.</p>
+        <p>Related pages: <a href="/nebraska-brrrr-loans">BRRRR loans</a>, <a href="/hard-money-loan-calculator">loan cost calculator</a>, <a href="/deal-spotlights">deal spotlights</a>, and the <a href="/pre-qualify">60-second check</a>.</p>
+      </div>
+    </section>
+
+    <section id="faq" style="background:var(--bg-light);">
+      <div class="container">
+        <p class="section-eyebrow">Common Questions</p>
+        <h2 class="section-title">Ground-up construction FAQs</h2>
+        <div class="faq-list">
+{_faq_html(GROUND_UP_FAQS)}
+        </div>
+      </div>
+    </section>
+
+    <section id="cta">
+      <div class="container">
+        <h2>Have a Nebraska Build in Mind?</h2>
+        <p>Send the land, plans, budget, and your experience. We'll tell you if it's a fit.</p>
+        <div class="cta-group">
+          <a href="{ctx['APPLY_URL']}" class="btn btn-gold">Apply for a Loan</a>
+          <a href="/#contact" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.4);">Get a Quote</a>
+        </div>
+      </div>
+    </section>
+  </main>"""
+    write(f"{slug}.html", page(slug, title, desc, body, ld=[
+        _org_ld(ctx, f"{D}/{slug}", "Good Life Lending evaluates Nebraska ground-up construction loans case by case for business-purpose residential projects."),
+        _faq_ld(GROUND_UP_FAQS),
+        _crumbs(D, slug, "Nebraska Ground-Up Construction Loans"),
+    ]))
+
+
 def build_extra(ctx):
     portal_login(ctx)
     guide(ctx)
     recently_funded(ctx)
     loan_terms_faq(ctx)
     deal_spotlights(ctx)
+    calculator(ctx)
+    brrrr_loans(ctx)
+    ground_up_loans(ctx)

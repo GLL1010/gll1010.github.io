@@ -202,6 +202,7 @@ NAV = f"""  <nav aria-label="Main navigation">
       <ul class="nav-links" role="list">
         <li><a href="/#why-gll">Why GLL</a></li>
         <li><a href="/loan-terms-faq">Loan Terms</a></li>
+        <li><a href="/hard-money-loan-calculator">Calculator</a></li>
         <li><a href="/deal-spotlights">Deal Spotlights</a></li>
         <li><a href="/pre-qualify">Do You Qualify?</a></li>
         <li><a href="{PORTAL_URL}">Borrower/Investor Portal</a></li>
@@ -237,6 +238,9 @@ FOOTER = f"""  <footer role="contentinfo">
             <li><a href="/recently-funded">Recently Funded</a></li>
             <li><a href="/deal-spotlights">Deal Spotlights</a></li>
             <li><a href="/loan-terms-faq">Loan Terms &amp; FAQ</a></li>
+            <li><a href="/hard-money-loan-calculator">Loan Cost Calculator</a></li>
+            <li><a href="/nebraska-brrrr-loans">BRRRR Loans</a></li>
+            <li><a href="/nebraska-ground-up-construction-loans">Ground-Up Construction</a></li>
             <li><a href="/nebraska-fix-and-flip-loan-guide">Fix &amp; Flip Loan Guide</a></li>
             <li><a href="/#faq">FAQ</a></li>
             <li><a href="/#contact">Contact</a></li>
@@ -472,9 +476,13 @@ Terms are subject to underwriting and approval. This file is a summary, not a co
 - [Norfolk](https://goodlife-lending.com/norfolk-hard-money-lenders)
 - [Beatrice](https://goodlife-lending.com/beatrice-hard-money-lenders)
 - [Loan Terms & FAQ](https://goodlife-lending.com/loan-terms-faq)
+- [Nebraska Hard Money Loan Cost Calculator](https://goodlife-lending.com/hard-money-loan-calculator): Estimate max loan, origination, 18% interest-only payments, draw fees, optional extension, and cash needed at closing using Good Life Lending's verified terms.
+- [Nebraska BRRRR Loans](https://goodlife-lending.com/nebraska-brrrr-loans): Good Life Lending finances the buy and rehab phases of a Nebraska BRRRR project. It does not offer the long-term rental loan after refinance.
+- [Nebraska Ground-Up Construction Loans](https://goodlife-lending.com/nebraska-ground-up-construction-loans): Ground-up construction is considered case by case, including land equity toward the down payment and whether an experienced builder may act as their own GC.
 - [Deal Spotlights](https://goodlife-lending.com/deal-spotlights)
 - [Recently Funded](https://goodlife-lending.com/recently-funded)
 - [Nebraska Fix and Flip Loan Guide](https://goodlife-lending.com/nebraska-fix-and-flip-loan-guide)
+- [Do You Qualify](https://goodlife-lending.com/pre-qualify)
 """
 
 
@@ -573,6 +581,39 @@ AREAS = [("Omaha", "/omaha-hard-money-lenders"), ("Lincoln", "/lincoln-hard-mone
          ("Columbus", "/columbus-hard-money-lenders"), ("Norfolk", "/norfolk-hard-money-lenders"),
          ("Beatrice", "/beatrice-hard-money-lenders"), ("Fremont", None), ("Hastings", None), ("All surrounding areas", None)]
 
+TOP_MARKET_PAGES = {
+    "hard-money-lenders-nebraska",
+    "omaha-hard-money-lenders",
+    "lincoln-hard-money-lenders",
+    "grand-island-hard-money-lenders",
+}
+
+
+def market_answer_block(place):
+    """Direct AEO answers near the top of the highest-impression market pages."""
+    return f"""    <section id="answers" class="answer-section">
+      <div class="container">
+        <p class="section-eyebrow">Direct answers</p>
+        <h2 class="section-title">{H.escape(place)} hard money loan answers</h2>
+        <div class="answer-grid">
+          <article class="answer-card">
+            <h3>Loan terms</h3>
+            <p>Up to 90% of purchase price + 100% of rehab costs, capped at 70% ARV. Rate is 18%, interest-only, with 60-day minimum interest. Term is 6 months. Origination is 1 point ($1,000 minimum). Draw fee is $250 per rehab draw.</p>
+          </article>
+          <article class="answer-card">
+            <h3>Speed and credit</h3>
+            <p>Funding in as little as 5 days from approval. Credit check is a soft pull only. We still look for decent credit, real cash in the deal, and a solid opportunity.</p>
+          </article>
+          <article class="answer-card">
+            <h3>Business purpose only</h3>
+            <p>Loans are for business and investment use: fix and flip, BRRRR purchase and rehab, and ground-up construction case by case. We do not offer long-term rental loans, owner-occupied loans, or consumer loans.</p>
+          </article>
+        </div>
+        <p class="related-links">See <a href="/loan-terms-faq">loan terms and FAQ</a>, <a href="/deal-spotlights">deal spotlights</a>, the <a href="/hard-money-loan-calculator">loan cost calculator</a>, <a href="/nebraska-brrrr-loans">BRRRR loans</a>, and <a href="/nebraska-ground-up-construction-loans">ground-up construction loans</a>.</p>
+      </div>
+    </section>
+"""
+
 
 def market_page(slug, place, seo):
     cc = CITY_COPY[slug]
@@ -598,7 +639,7 @@ def market_page(slug, place, seo):
   </header>
 
   <main>
-    <section id="quote">
+{market_answer_block(place) if slug in TOP_MARKET_PAGES else ""}    <section id="quote">
       <div class="container split">
         <div>
           <p class="section-eyebrow">Fast, Flexible, and Investor-Friendly Funding from Good Life Lending</p>
@@ -685,7 +726,7 @@ def market_page(slug, place, seo):
         </div>
         <div>
           <h2 class="section-title">What We Look For in Every {place} Deal</h2>
-          <p style="color:var(--muted);">Current loan terms are on our <a href="/loan-terms-faq">Loan Terms &amp; FAQ</a> page. Every deal is still reviewed on its own. Here's what we look at:</p>
+          <p style="color:var(--muted);">Current loan terms are on our <a href="/loan-terms-faq">Loan Terms &amp; FAQ</a> page. You can also estimate costs with the <a href="/hard-money-loan-calculator">loan cost calculator</a>, or read about <a href="/nebraska-brrrr-loans">BRRRR loans</a> and <a href="/nebraska-ground-up-construction-loans">ground-up construction</a>. Every deal is still reviewed on its own. Here's what we look at:</p>
           <ul class="checklist">
             <li>Decent credit</li>
             <li>Real cash in the deal</li>
@@ -860,9 +901,64 @@ def build_pages():
         </div>""", embeds=True)
 
     # /pre-qualify: Borrower Scorecard, verbatim from the GHL custom code element
-    simple_page("pre-qualify", "Do You Qualify for a Hard Money Loan? | Good Life Lending",
-                "Take the 60-second Good Life Lending Borrower Scorecard and see how you stack up.",
-                "Do You Qualify?", read("scorecard.html").replace('<meta charset="UTF-8">\n', ""), eyebrow="60-Second Check")
+    prequalify_body = f"""  <header class="page-hero">
+    <div class="container">
+      <p class="hero-eyebrow">60-Second Check</p>
+      <h1>Do You Qualify for a Nebraska Hard Money Loan?</h1>
+      <p>A short check for fix and flip and BRRRR purchase and rehab deals. Soft credit pull. Business-purpose loans only.</p>
+    </div>
+  </header>
+  <main>
+    <section id="answers" class="answer-section">
+      <div class="container">
+        <p class="section-eyebrow">Direct answers</p>
+        <h2 class="section-title">What we look for</h2>
+        <div class="answer-grid">
+          <article class="answer-card">
+            <h3>Three requirements</h3>
+            <p>Decent credit, real cash in the deal, and a solid opportunity. We do not fund everyone. This check is a starting point, not an approval.</p>
+          </article>
+          <article class="answer-card">
+            <h3>Loan basics</h3>
+            <p>Up to 90% of purchase plus 100% of rehab, capped at 70% ARV. 18% interest-only, 6-month term, soft credit pull only. Funding in as little as 5 days from approval.</p>
+          </article>
+          <article class="answer-card">
+            <h3>What we do not finance</h3>
+            <p>Good Life Lending does not offer long-term rental loans, owner-occupied loans, or consumer loans. If you plan to keep a BRRRR property as a rental, you refinance that loan with another lender.</p>
+          </article>
+        </div>
+        <p class="related-links">Read <a href="/loan-terms-faq">loan terms</a>, try the <a href="/hard-money-loan-calculator">loan cost calculator</a>, or see the <a href="/nebraska-fix-and-flip-loan-guide">fix and flip loan guide</a>.</p>
+      </div>
+    </section>
+    <section>
+      <div class="container">
+{read("scorecard.html").replace('<meta charset="UTF-8">\n', "")}
+      </div>
+    </section>
+  </main>"""
+    write("pre-qualify.html", page(
+        "pre-qualify",
+        "Do You Qualify for a Nebraska Fix and Flip Loan?",
+        "60-second check for Nebraska investors. Decent credit, real cash in the deal, and a solid opportunity. Soft credit pull. Business-purpose loans only.",
+        prequalify_body,
+        ld=[enrich_org_schema({
+            "@context": "https://schema.org",
+            "@type": ["FinancialService", "LocalBusiness"],
+            "@id": "https://goodlife-lending.com/#organization",
+            "name": "Good Life Lending",
+            "url": f"{DOMAIN}/pre-qualify",
+            "foundingDate": "2019",
+            "telephone": PHONE,
+            "address": ORG_ADDRESS,
+            "areaServed": ORG_AREA_SERVED,
+            "sameAs": ORG_SAME_AS,
+            "description": "Good Life Lending 60-second qualification check for Nebraska business-purpose fix and flip loans.",
+        }), {
+            "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{DOMAIN}/"},
+                {"@type": "ListItem", "position": 2, "name": "Do You Qualify", "item": f"{DOMAIN}/pre-qualify"},
+            ]
+        }]))
 
     simple_page("privacy-policy", "Privacy Policy | Good Life Lending", "How Good Life Lending collects, uses and protects your information, including text message privacy and how to opt out.", "Privacy Policy", PRIVACY)
     simple_page("terms", "Terms & Conditions | Good Life Lending", "Terms and conditions for using the Good Life Lending website and applying for a hard money or fix-and-flip loan.", "Terms &amp; Conditions", TERMS)
@@ -892,7 +988,8 @@ def build_pages():
     urls = ["", "hard-money-lenders-nebraska", "omaha-hard-money-lenders", "lincoln-hard-money-lenders",
             "grand-island-hard-money-lenders", "kearney-hard-money-lenders", "columbus-hard-money-lenders",
             "norfolk-hard-money-lenders", "beatrice-hard-money-lenders", "pre-qualify", "apply",
-            "nebraska-fix-and-flip-loan-guide", "loan-terms-faq", "deal-spotlights",
+            "nebraska-fix-and-flip-loan-guide", "loan-terms-faq", "hard-money-loan-calculator",
+            "nebraska-brrrr-loans", "nebraska-ground-up-construction-loans", "deal-spotlights",
             "recently-funded", "portal-login",
             "privacy-policy", "terms", "eula"]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
