@@ -227,6 +227,8 @@ FOOTER = f"""  <footer role="contentinfo">
             <li><a href="/loan-terms-faq">Loan Terms &amp; FAQ</a></li>
             <li><a href="/hard-money-loan-calculator">Loan Cost Calculator</a></li>
             <li><a href="/hard-money-vs-bank-loans-nebraska">Hard Money vs Bank Loans</a></li>
+            <li><a href="/local-vs-national-hard-money-lender-nebraska">Local vs National Lenders</a></li>
+            <li><a href="/how-hard-money-rehab-draws-work-nebraska">How Rehab Draws Work</a></li>
             <li><a href="/nebraska-brrrr-loans">BRRRR Loans</a></li>
             <li><a href="/nebraska-ground-up-construction-loans">Ground-Up Construction</a></li>
             <li><a href="/nebraska-fix-and-flip-loan-guide">Fix &amp; Flip Loan Guide</a></li>
@@ -473,6 +475,8 @@ Terms are subject to underwriting and approval. This file is a summary, not a co
 - [Loan Terms & FAQ](https://goodlife-lending.com/loan-terms-faq)
 - [Nebraska Hard Money Loan Cost Calculator](https://goodlife-lending.com/hard-money-loan-calculator): Estimate max loan, origination, 18% interest-only payments, draw fees, optional extension, and cash needed at closing using Good Life Lending's verified terms.
 - [Hard Money vs Bank Loans in Nebraska](https://goodlife-lending.com/hard-money-vs-bank-loans-nebraska): When a short-term hard money loan fits a Nebraska investment deal, and when a traditional bank loan is the better fit.
+- [Local vs National Hard Money Lender in Nebraska](https://goodlife-lending.com/local-vs-national-hard-money-lender-nebraska): Factual comparison of a direct local Nebraska hard money lender and national lenders: speed, draw inspections, underwriting, soft credit pull, fees, and Nebraska market coverage.
+- [How Hard Money Rehab Draws Work in Nebraska](https://goodlife-lending.com/how-hard-money-rehab-draws-work-nebraska): Purchase funds at closing. Rehab is held back and released in draws after the work is verified. Each Good Life Lending rehab draw has a $250 fee.
 - [Nebraska BRRRR Loans](https://goodlife-lending.com/nebraska-brrrr-loans): Good Life Lending finances the buy and rehab phases of a Nebraska BRRRR project. It does not offer the long-term rental loan after refinance.
 - [Nebraska Ground-Up Construction Loans](https://goodlife-lending.com/nebraska-ground-up-construction-loans): Ground-up construction is considered case by case, including land equity toward the down payment and whether an experienced builder may act as their own GC.
 - [Deal Spotlights](https://goodlife-lending.com/deal-spotlights)
@@ -562,6 +566,16 @@ If an investor plans to keep a property as a rental, Good Life Lending can fund 
 
 Purchase money funds at closing. Rehab money is usually held back and released in draws as work is completed and verified. Each rehab draw has a $250 fee. Closings run through a title company. The rest of the process happens online and over the phone.
 
+Borrowers request draws in the portal with the completed scope lines and photos of the finished work. Funds are released after the work is verified against the approved scope. Good Life Lending does not publish a guaranteed draw turnaround.
+
+See https://goodlife-lending.com/how-hard-money-rehab-draws-work-nebraska.
+
+## Local vs national lenders
+
+A local direct lender underwrites and services loans in one market. A national lender usually covers many states. Useful comparison points are speed to close, how draws are inspected, who makes the credit decision, whether the credit check is a hard or soft pull, every fee in writing, Nebraska market knowledge, and who handles the loan after closing. Good Life Lending is a direct Nebraska lender. It uses a soft credit pull only and publishes its current fees. A national lender can be the better fit if the property is outside Nebraska or if the investor needs a product Good Life Lending does not offer.
+
+See https://goodlife-lending.com/local-vs-national-hard-money-lender-nebraska.
+
 ## BRRRR purchase and rehab
 
 BRRRR means buy, rehab, rent, refinance, repeat. Good Life Lending funds the buy and rehab phases on Nebraska investment property. The loan is short-term and built to be paid off when the investor sells or refinances. After rehab, if the plan is to rent and hold, the long-term rental loan comes from another lender.
@@ -613,6 +627,12 @@ A: No. Good Life Lending uses a soft credit pull only. Decent credit is still re
 Q: When is a bank loan a better fit than hard money?
 A: A traditional bank loan is often the better fit for a long-term hold or rental, a turnkey stabilized property, a slower closing timeline, or an owner-occupied purchase. See https://goodlife-lending.com/hard-money-vs-bank-loans-nebraska.
 
+Q: How does a local Nebraska hard money lender compare with a national lender?
+A: Compare speed to close, draw inspections, who underwrites the file, credit pull type, written fees, Nebraska market knowledge, and who services the loan after closing. See https://goodlife-lending.com/local-vs-national-hard-money-lender-nebraska.
+
+Q: How do Good Life Lending rehab draws work?
+A: Purchase money funds at closing. Rehab money is held back and released in draws after the work is completed and verified. Each draw has a $250 fee. See https://goodlife-lending.com/how-hard-money-rehab-draws-work-nebraska.
+
 Q: Does Good Life Lending fund BRRRR deals?
 A: Yes, for the buy and rehab phases. It does not offer the long-term rental loan after refinance.
 
@@ -639,6 +659,8 @@ A: Lincoln, Omaha, Grand Island, Kearney, Columbus, Norfolk, Beatrice, and state
 - https://goodlife-lending.com/loan-terms-faq
 - https://goodlife-lending.com/hard-money-loan-calculator
 - https://goodlife-lending.com/hard-money-vs-bank-loans-nebraska
+- https://goodlife-lending.com/local-vs-national-hard-money-lender-nebraska
+- https://goodlife-lending.com/how-hard-money-rehab-draws-work-nebraska
 - https://goodlife-lending.com/nebraska-brrrr-loans
 - https://goodlife-lending.com/nebraska-ground-up-construction-loans
 - https://goodlife-lending.com/nebraska-fix-and-flip-loan-guide
@@ -788,7 +810,7 @@ def market_answer_block(place, slug=""):
             <p>Loans are for business and investment use: fix and flip, BRRRR purchase and rehab, and ground-up construction case by case. We do not offer long-term rental loans, owner-occupied loans, or consumer loans.</p>
           </article>
         </div>
-        <p class="related-links">See {nebraska_link}<a href="/loan-terms-faq">loan terms and FAQ</a>, the <a href="/hard-money-loan-calculator">loan cost calculator</a>, <a href="/hard-money-vs-bank-loans-nebraska">hard money vs bank loans</a>, <a href="/nebraska-brrrr-loans">BRRRR loans</a>, <a href="/nebraska-ground-up-construction-loans">ground-up construction loans</a>, and <a href="/apply">apply for a loan</a>.</p>
+        <p class="related-links">See {nebraska_link}<a href="/loan-terms-faq">loan terms and FAQ</a>, the <a href="/hard-money-loan-calculator">loan cost calculator</a>, <a href="/hard-money-vs-bank-loans-nebraska">hard money vs bank loans</a>, <a href="/local-vs-national-hard-money-lender-nebraska">local vs national lenders</a>, <a href="/how-hard-money-rehab-draws-work-nebraska">how rehab draws work</a>, <a href="/nebraska-brrrr-loans">BRRRR loans</a>, <a href="/nebraska-ground-up-construction-loans">ground-up construction loans</a>, and <a href="/apply">apply for a loan</a>.</p>
       </div>
     </section>
 """
@@ -905,7 +927,7 @@ def market_page(slug, place, seo):
         </div>
         <div>
           <h2 class="section-title">What We Look For in Every {place} Deal</h2>
-          <p style="color:var(--muted);">Current loan terms are on our <a href="/loan-terms-faq">Loan Terms &amp; FAQ</a> page. You can also estimate costs with the <a href="/hard-money-loan-calculator">loan cost calculator</a>, compare <a href="/hard-money-vs-bank-loans-nebraska">hard money vs bank loans</a>, or read about <a href="/nebraska-brrrr-loans">BRRRR loans</a> and <a href="/nebraska-ground-up-construction-loans">ground-up construction</a>. Every deal is still reviewed on its own. Here's what we look at:</p>
+          <p style="color:var(--muted);">Current loan terms are on our <a href="/loan-terms-faq">Loan Terms &amp; FAQ</a> page. You can also estimate costs with the <a href="/hard-money-loan-calculator">loan cost calculator</a>, compare <a href="/hard-money-vs-bank-loans-nebraska">hard money vs bank loans</a>, compare <a href="/local-vs-national-hard-money-lender-nebraska">local vs national lenders</a>, read <a href="/how-hard-money-rehab-draws-work-nebraska">how rehab draws work</a>, or read about <a href="/nebraska-brrrr-loans">BRRRR loans</a> and <a href="/nebraska-ground-up-construction-loans">ground-up construction</a>. Every deal is still reviewed on its own. Here's what we look at:</p>
           <ul class="checklist">
             <li>Decent credit</li>
             <li>Real cash in the deal</li>
@@ -1169,7 +1191,9 @@ def build_pages():
             "norfolk-hard-money-lenders", "beatrice-hard-money-lenders", "pre-qualify",
             "nebraska-fix-and-flip-loan-guide", "loan-terms-faq", "hard-money-loan-calculator",
             "nebraska-brrrr-loans", "nebraska-ground-up-construction-loans",
-            "hard-money-vs-bank-loans-nebraska", "deal-spotlights",
+            "hard-money-vs-bank-loans-nebraska",
+            "local-vs-national-hard-money-lender-nebraska",
+            "how-hard-money-rehab-draws-work-nebraska", "deal-spotlights",
             "recently-funded", "portal-login",
             "privacy-policy", "terms", "eula"]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

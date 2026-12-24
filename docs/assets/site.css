@@ -1111,6 +1111,8 @@
       .compare-table td:first-child { width: auto; padding-bottom: 4px; }
       .compare-table td:nth-child(2)::before { content: "Traditional bank loan: "; font-weight: 800; color: var(--navy); }
       .compare-table td:nth-child(3)::before { content: "Good Life Lending: "; font-weight: 800; color: var(--navy); }
+      .compare-table-local td:nth-child(2)::before { content: "National hard money lender: "; }
+      .compare-table-local td:nth-child(3)::before { content: "Good Life Lending: "; }
     }
     @media (max-width: 900px) {
       .answer-grid, .calc-layout { grid-template-columns: 1fr; }

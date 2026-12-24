@@ -1,6 +1,7 @@
 """Extra pages: portal login, Nebraska fix & flip guide, recently funded deals,
 loan terms & FAQ, deal spotlights, loan cost calculator, BRRRR loans,
-ground-up construction loans, and hard money vs bank loans.
+ground-up construction loans, hard money vs bank loans, local vs national
+lenders, and how rehab draws work.
 
 Brand rules: Josh's voice, no superlatives, no em dashes, no office visits,
 no borrower names or addresses. Verified loan terms are published on
@@ -110,7 +111,7 @@ def guide(ctx):
             <p>Funding in as little as 5 days from approval. We do not offer long-term rental loans, owner-occupied loans, or consumer loans. If you refinance and keep the house, that long-term loan comes from another lender.</p>
           </article>
         </div>
-        <p class="related-links">See <a href="/loan-terms-faq">loan terms</a>, the <a href="/hard-money-loan-calculator">loan cost calculator</a>, <a href="/nebraska-brrrr-loans">BRRRR loans</a>, and <a href="/pre-qualify">the 60-second check</a>.</p>
+        <p class="related-links">See <a href="/loan-terms-faq">loan terms</a>, the <a href="/hard-money-loan-calculator">loan cost calculator</a>, <a href="/how-hard-money-rehab-draws-work-nebraska">how rehab draws work</a>, <a href="/local-vs-national-hard-money-lender-nebraska">local vs national lenders</a>, <a href="/nebraska-brrrr-loans">BRRRR loans</a>, and <a href="/pre-qualify">the 60-second check</a>.</p>
       </div>
     </section>
     <section>
@@ -140,7 +141,7 @@ def guide(ctx):
             <li><strong>Cost.</strong> Hard money costs more than a bank loan. You're paying for speed and convenience, so the deal has to have enough margin to cover it.</li>
           </ul>
           <p>I got cut off by my bank once when my income didn't look right on paper. That's a big part of why Good Life Lending looks at the person and the deal together.</p>
-          <p>For a side-by-side look at closing speed, rehab draws, property condition, credit checks, cost, term, exit, and owner-occupied eligibility, see <a href="/hard-money-vs-bank-loans-nebraska">hard money vs bank loans in Nebraska</a>.</p>
+          <p>For a side-by-side look at closing speed, rehab draws, property condition, credit checks, cost, term, exit, and owner-occupied eligibility, see <a href="/hard-money-vs-bank-loans-nebraska">hard money vs bank loans in Nebraska</a>. For how a local Nebraska lender compares with a national hard money lender, see <a href="/local-vs-national-hard-money-lender-nebraska">local vs national hard money lenders</a>. For the rehab holdback and draw steps, see <a href="/how-hard-money-rehab-draws-work-nebraska">how hard money rehab draws work</a>.</p>
 
           <h2 id="look-for">What we look for</h2>
           <p>We're selective. That isn't gatekeeping; it's how we make sure our borrowers succeed. Every deal we fund has these:</p>
@@ -191,7 +192,7 @@ def guide(ctx):
             <li>Having no backup plan if the house doesn't sell as fast as you hoped.</li>
             <li>Waiting to line up financing until after you're under contract. Get pre-qualified first so you can close fast.</li>
           </ul>
-          <p>See current terms on our <a href="/loan-terms-faq">Loan Terms &amp; FAQ</a> page, estimate costs with the <a href="/hard-money-loan-calculator">loan cost calculator</a>, read about <a href="/nebraska-brrrr-loans">BRRRR loans</a> and <a href="/nebraska-ground-up-construction-loans">ground-up construction</a>, or check where you stand with our <a href="/pre-qualify">60-second qualification check</a>.</p>
+          <p>See current terms on our <a href="/loan-terms-faq">Loan Terms &amp; FAQ</a> page, estimate costs with the <a href="/hard-money-loan-calculator">loan cost calculator</a>, read <a href="/how-hard-money-rehab-draws-work-nebraska">how rehab draws work</a>, compare <a href="/local-vs-national-hard-money-lender-nebraska">local vs national lenders</a>, read about <a href="/nebraska-brrrr-loans">BRRRR loans</a> and <a href="/nebraska-ground-up-construction-loans">ground-up construction</a>, or check where you stand with our <a href="/pre-qualify">60-second qualification check</a>.</p>
 
           <h2 id="faq">Fix and flip loan FAQs</h2>
           <div class="faq-list" style="margin:16px 0 0;">
@@ -371,7 +372,7 @@ def loan_terms_faq(ctx):
         <div class="faq-list">
 {_faq_html(LOAN_FAQS)}
         </div>
-        <p style="margin-top:24px;">Have a deal to talk through? Call <a href="tel:+14027707950"><strong>{H.escape(ctx["PHONE"])}</strong></a> or <a href="/#contact"><strong>get an instant quote</strong></a>. You can also estimate costs on the <a href="/hard-money-loan-calculator"><strong>loan cost calculator</strong></a>, compare <a href="/hard-money-vs-bank-loans-nebraska"><strong>hard money vs bank loans</strong></a>, or read about <a href="/nebraska-brrrr-loans"><strong>BRRRR loans</strong></a> and <a href="/nebraska-ground-up-construction-loans"><strong>ground-up construction</strong></a>.</p>
+        <p style="margin-top:24px;">Have a deal to talk through? Call <a href="tel:+14027707950"><strong>{H.escape(ctx["PHONE"])}</strong></a> or <a href="/#contact"><strong>get an instant quote</strong></a>. You can also estimate costs on the <a href="/hard-money-loan-calculator"><strong>loan cost calculator</strong></a>, compare <a href="/hard-money-vs-bank-loans-nebraska"><strong>hard money vs bank loans</strong></a>, compare <a href="/local-vs-national-hard-money-lender-nebraska"><strong>local vs national lenders</strong></a>, read <a href="/how-hard-money-rehab-draws-work-nebraska"><strong>how rehab draws work</strong></a>, or read about <a href="/nebraska-brrrr-loans"><strong>BRRRR loans</strong></a> and <a href="/nebraska-ground-up-construction-loans"><strong>ground-up construction</strong></a>.</p>
       </div>
     </section>
 
@@ -846,7 +847,7 @@ def vs_bank_loans(ctx):
             <p>A long-term hold or rental, a turnkey stabilized property, a slower closing timeline, or an owner-occupied purchase. Good Life Lending does not offer those loans.</p>
           </article>
         </div>
-        <p class="related-links">See <a href="/loan-terms-faq">loan terms</a>, the <a href="/hard-money-loan-calculator">loan cost calculator</a>, the <a href="/nebraska-fix-and-flip-loan-guide">fix and flip loan guide</a>, the <a href="/pre-qualify">60-second check</a>, or <a href="/apply">apply for a loan</a>.</p>
+        <p class="related-links">See <a href="/loan-terms-faq">loan terms</a>, the <a href="/hard-money-loan-calculator">loan cost calculator</a>, the <a href="/nebraska-fix-and-flip-loan-guide">fix and flip loan guide</a>, <a href="/local-vs-national-hard-money-lender-nebraska">local vs national lenders</a>, <a href="/how-hard-money-rehab-draws-work-nebraska">how rehab draws work</a>, the <a href="/pre-qualify">60-second check</a>, or <a href="/apply">apply for a loan</a>.</p>
       </div>
     </section>
 
@@ -930,6 +931,312 @@ def vs_bank_loans(ctx):
     ]))
 
 
+LOCAL_VS_NATIONAL_FAQS = [
+    ("What is the difference between a local Nebraska hard money lender and a national lender?",
+     "A local direct lender underwrites and services loans in one market. A national lender usually covers many states from a central desk. Both can fund a Nebraska investment deal. The practical differences are who makes the decision, how draws are inspected, and how well the lender knows the local resale market."),
+    ("Is a local lender always faster than a national lender?",
+     "No. Speed depends on the lender, the file, title, and the appraisal or valuation. Good Life Lending can fund in as little as 5 days from approval. Ask any lender for a written timeline on your deal."),
+    ("Does Good Life Lending use a hard credit pull?",
+     "No. We use a soft credit pull only. Decent credit is still required, along with real cash in the deal and a solid opportunity."),
+    ("How do rehab draws work with a local Nebraska lender?",
+     "Purchase money funds at closing. Rehab money is usually held back and released in draws as work is completed and verified. Each Good Life Lending rehab draw has a $250 fee. See the rehab draws page for the step-by-step process."),
+    ("When might a national hard money lender be the better fit?",
+     "A national lender can be the better fit if the property is outside Nebraska, if you need a product we do not offer, or if that lender's written terms on your specific deal fit better. Good Life Lending lends in Nebraska only and does not offer long-term rental loans, owner-occupied loans, or consumer loans."),
+    ("Where does Good Life Lending lend?",
+     "Lincoln, Omaha, Grand Island, Kearney, Columbus, Norfolk, Beatrice, and statewide Nebraska. We do not lend outside Nebraska right now."),
+]
+
+
+def local_vs_national(ctx):
+    page, write, D = ctx["page"], ctx["write"], ctx["DOMAIN"]
+    slug = "local-vs-national-hard-money-lender-nebraska"
+    title = "Local Nebraska Hard Money Lender vs. National Lenders | Good Life Lending"
+    desc = "Compare a local Nebraska hard money lender with national lenders: closing speed, draw inspections, underwriting, credit pull, fees, market knowledge, and who you work with after closing."
+    rows = [
+        ("Speed to close",
+         "Varies by lender and file. Some national programs close quickly. Others route the file through a central desk. Ask for a written timeline.",
+         "As little as 5 days from approval to funding. Title and appraisal timing can move that a little."),
+        ("Local draw inspections",
+         "Often uses a third-party inspector or a remote review. Ask who inspects Nebraska rehabs and how photos or site visits are handled.",
+         "Rehab draws are reviewed against the approved scope for Nebraska properties. Work is verified before rehab funds are released."),
+        ("Underwriting and decision-making",
+         "Often a centralized credit team. The person you first talk to may not be the person who approves the loan.",
+         "Direct local underwriting. You talk with the people who review the deal and make the decision."),
+        ("Credit check",
+         "Varies. Many lenders use a hard pull. Ask before you apply.",
+         "Soft credit pull only. Decent credit is still required, along with real cash in the deal and a solid opportunity."),
+        ("Fees and terms",
+         "Fee sheets vary. Ask for origination, draw fees, extension fees, and any other charges in writing.",
+         "18% interest-only, 60-day minimum interest. Origination 1 point ($1,000 minimum). $250 per rehab draw. No junk or hidden underwriting fees."),
+        ("Nebraska market knowledge",
+         "May cover many states. Local resale demand, older-house repairs, and winter timelines can vary from one Nebraska town to the next.",
+         "Funds investment deals in Lincoln, Omaha, Grand Island, Kearney, Columbus, Norfolk, Beatrice, and statewide Nebraska."),
+        ("Relationship after closing",
+         "Account managers can change. Draw questions may go to a servicing desk.",
+         "The same local team handles the loan, draws, and payoff questions through the project."),
+        ("Loan purpose",
+         "Product menus vary. Some national lenders offer long-term rental loans or other products.",
+         "Business-purpose investment loans only. No long-term rental loans, owner-occupied loans, or consumer loans."),
+    ]
+    table_rows = "\n".join(
+        f"            <tr><td>{H.escape(k)}</td><td>{H.escape(nat)}</td><td>{H.escape(gll)}</td></tr>"
+        for k, nat, gll in rows)
+    body = _hero("Local Nebraska Hard Money Lender vs. National Lenders",
+                 "Both a local direct lender and a national hard money lender can fund a Nebraska investment deal. The useful comparison is how the loan is underwritten, inspected, priced, and serviced after closing.",
+                 "Investor Comparison") + f"""
+  <main>
+    <section id="answers" class="answer-section">
+      <div class="container">
+        <p class="section-eyebrow">Direct answers</p>
+        <h2 class="section-title">Local lender or national lender</h2>
+        <div class="answer-grid">
+          <article class="answer-card">
+            <h3>The difference</h3>
+            <p>A local direct lender underwrites and services loans in one market. A national lender usually covers many states. Neither model is automatically the right fit. Compare the written terms, the draw process, and who makes the decision.</p>
+          </article>
+          <article class="answer-card">
+            <h3>What to compare</h3>
+            <p>Speed to close, how rehab draws are inspected, who underwrites the file, whether the credit check is a hard or soft pull, every fee in writing, and who you call after closing.</p>
+          </article>
+          <article class="answer-card">
+            <h3>Good Life Lending terms</h3>
+            <p>Up to 90% of purchase plus 100% of rehab, capped at 70% ARV. 18% interest-only. 6-month term. Soft credit pull only. Business-purpose loans only. Funding in as little as 5 days from approval.</p>
+          </article>
+        </div>
+        <p class="related-links">See <a href="/loan-terms-faq">loan terms</a>, the <a href="/hard-money-loan-calculator">loan cost calculator</a>, <a href="/how-hard-money-rehab-draws-work-nebraska">how rehab draws work</a>, <a href="/hard-money-vs-bank-loans-nebraska">hard money vs bank loans</a>, or <a href="/apply">apply for a loan</a>.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <p class="section-eyebrow">Side by side</p>
+        <h2 class="section-title">Local Nebraska lender vs a national hard money lender</h2>
+        <p class="section-lead">This table compares common national-lender patterns with Good Life Lending's current Nebraska terms. National programs vary. Ask any lender for a written quote and a written draw process on your deal.</p>
+        <div class="compare-wrap">
+          <table class="compare-table compare-table-local">
+            <thead>
+              <tr><th>Topic</th><th>National hard money lender</th><th>Good Life Lending</th></tr>
+            </thead>
+            <tbody>
+{table_rows}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section style="background:var(--bg-light);">
+      <div class="container prose" style="max-width:820px;">
+        <h2 class="section-title">When a national lender may be the better fit</h2>
+        <p>A national hard money lender can be the right call in some cases. Consider that path when:</p>
+        <ul>
+          <li><strong>The property is outside Nebraska.</strong> Good Life Lending lends in Nebraska only.</li>
+          <li><strong>You need a product we do not offer.</strong> We do not offer long-term rental loans, owner-occupied loans, or consumer loans. If you keep a BRRRR property as a rental, the long-term refinance is with another lender.</li>
+          <li><strong>That lender's written terms fit the deal better.</strong> Compare rate, points, draw fees, leverage, and timeline on the same property. The cheaper or faster written offer is the one to take, as long as the process is clear.</li>
+        </ul>
+        <p>A local lender can be a better fit when the house is in Nebraska, the close has to move quickly, and you want the same team to handle underwriting, draws, and payoff questions. Either way, get the terms in writing before you commit.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container prose" style="max-width:820px;">
+        <p class="section-eyebrow">Nebraska context</p>
+        <h2 class="section-title">What local market knowledge changes on a rehab</h2>
+        <p>Nebraska deals are not all the same. Omaha and Lincoln usually have more buyers and more competition for houses that need work. Smaller towns can have lower purchase prices and fewer buyers, so the after-repair value and timeline need a conservative look. Many value-add houses in established neighborhoods are decades old. Foundations, electrical, plumbing, and sewer lines belong in the budget, along with finishes.</p>
+        <p>Winter also changes a rehab. Exterior work, concrete, and roofing slow down in the cold months. That affects holding costs on a 6-month loan. A lender who funds in Lincoln, Omaha, Grand Island, Kearney, Columbus, Norfolk, Beatrice, and other Nebraska towns sees those patterns on real files. That does not replace your own numbers. It does help when you talk through the scope, the draws, and the exit.</p>
+        <p>Read <a href="/how-hard-money-rehab-draws-work-nebraska">how hard money rehab draws work in Nebraska</a>, review <a href="/hard-money-lenders-nebraska">Nebraska fix and flip loans</a>, or start with the <a href="/pre-qualify">60-second check</a>.</p>
+      </div>
+    </section>
+
+    <section id="faq" style="background:var(--bg-light);">
+      <div class="container">
+        <p class="section-eyebrow">Common Questions</p>
+        <h2 class="section-title">Local vs national lender FAQs</h2>
+        <div class="faq-list">
+{_faq_html(LOCAL_VS_NATIONAL_FAQS)}
+        </div>
+      </div>
+    </section>
+
+    <section id="cta">
+      <div class="container">
+        <h2>Have a Nebraska Investment Deal?</h2>
+        <p>Tell us about the property and your plan. If a short-term business-purpose loan is a fit, we'll move fast. If another lender is the better path, we'll say so.</p>
+        <div class="cta-group">
+          <a href="{ctx['APPLY_URL']}" class="btn btn-gold">Apply for a Loan</a>
+          <a href="/pre-qualify" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.4);">Do You Qualify?</a>
+        </div>
+      </div>
+    </section>
+  </main>"""
+    write(f"{slug}.html", page(slug, title, desc, body, ld=[
+        _org_ld(ctx, f"{D}/{slug}", "Good Life Lending comparison of a local Nebraska hard money lender and national hard money lenders for real estate investors."),
+        _faq_ld(LOCAL_VS_NATIONAL_FAQS),
+        _crumbs(D, slug, "Local vs National Hard Money Lender"),
+    ]))
+
+
+REHAB_DRAW_FAQS = [
+    ("How do hard money rehab draws work in Nebraska?",
+     "Purchase money funds at closing. Rehab money is usually held back and released in draws as work is completed and verified. With Good Life Lending, each rehab draw has a $250 fee."),
+    ("How much of the purchase and rehab can Good Life Lending finance?",
+     "Up to 90% of the purchase price plus 100% of rehab costs, capped at 70% of after-repair value."),
+    ("What is the draw fee?",
+     "$250 per rehab draw."),
+    ("What do I submit with a rehab draw request?",
+     "Request the draw in the borrower portal. Include the completed scope lines and clear photos of the finished work. Incomplete photos or unfinished line items slow the review."),
+    ("How long does a rehab draw take to fund?",
+     "Timing depends on a complete request, clear photos, and verification that the work matches the approved scope. We do not publish a guaranteed draw turnaround. Call (402) 770-7950 if you need timing on a live project."),
+    ("Does Good Life Lending offer long-term rental loans after the rehab?",
+     "No. We can fund the purchase and rehab. If you refinance and keep the house, that long-term loan comes from another lender."),
+]
+
+
+def rehab_draws(ctx):
+    page, write, D = ctx["page"], ctx["write"], ctx["DOMAIN"]
+    slug = "how-hard-money-rehab-draws-work-nebraska"
+    title = "How Hard Money Rehab Draws Work in Nebraska | Good Life Lending"
+    desc = "How Good Life Lending rehab draws work in Nebraska: purchase funds at closing, rehab is held back, draws are released after the work is verified, and each draw has a $250 fee."
+    body = _hero("How Hard Money Rehab Draws Work in Nebraska",
+                 "On a fix and flip or BRRRR purchase and rehab loan, the purchase money funds at closing. The rehab money is usually held back and released in draws as the work gets done and verified.",
+                 "Investor Guide") + f"""
+  <main>
+    <section id="answers" class="answer-section">
+      <div class="container">
+        <p class="section-eyebrow">Direct answers</p>
+        <h2 class="section-title">Rehab funding and draws</h2>
+        <div class="answer-grid">
+          <article class="answer-card">
+            <h3>How the money is split</h3>
+            <p>Purchase funds go out at closing. Rehab funds stay in a holdback and come out in draws. Leverage is up to 90% of purchase plus 100% of rehab, capped at 70% ARV.</p>
+          </article>
+          <article class="answer-card">
+            <h3>What a draw is</h3>
+            <p>A draw is a request to release part of the rehab holdback after a phase of work is done. Good Life Lending reviews the completed work against the approved scope, then releases the approved amount. Each draw has a $250 fee.</p>
+          </article>
+          <article class="answer-card">
+            <h3>What we need from you</h3>
+            <p>A line-by-line scope before closing, then draw requests in the portal with photos of the finished work. Draws move faster when the request matches the scope and the photos are clear.</p>
+          </article>
+        </div>
+        <p class="related-links">See <a href="/loan-terms-faq">loan terms</a>, the <a href="/hard-money-loan-calculator">loan cost calculator</a>, the <a href="/nebraska-fix-and-flip-loan-guide">fix and flip loan guide</a>, <a href="/local-vs-national-hard-money-lender-nebraska">local vs national lenders</a>, or <a href="/portal-login">portal login</a>.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container prose" style="max-width:820px;">
+        <p class="section-eyebrow">Step by step</p>
+        <h2 class="section-title">How rehab draws work with Good Life Lending</h2>
+        <ol class="steps-list">
+          <li><strong>Agree on the scope and holdback before closing.</strong> Send a line-by-line rehab budget. We use that scope, the purchase price, and the after-repair value to set the loan amount and the rehab holdback.</li>
+          <li><strong>Fund the purchase at closing.</strong> Closings run through a title company. Purchase money funds at closing. Rehab money is usually held back.</li>
+          <li><strong>Complete a phase of the work.</strong> Finish the line items you plan to request. A draw is for work that is done, not work that is scheduled.</li>
+          <li><strong>Request the draw in the portal.</strong> List the completed scope lines and upload clear photos of the finished work.</li>
+          <li><strong>We verify the work.</strong> The request is reviewed against the approved scope. For Nebraska properties, that review is handled for the local project. If something is incomplete, we will tell you what is missing.</li>
+          <li><strong>Approved rehab funds are released.</strong> Each draw has a $250 fee. Timing depends on a complete request and verification of the work.</li>
+          <li><strong>Repeat until the rehab is done, then pay off the loan.</strong> The loan is built to be paid off when you sell or refinance. If you refinance and keep the house, that long-term loan comes from another lender.</li>
+        </ol>
+        <p>The rest of the process happens online and over the phone. There is no office visit. Borrowers manage draws, documents, and payments in the <a href="/portal-login">borrower portal</a>.</p>
+      </div>
+    </section>
+
+    <section style="background:var(--bg-light);">
+      <div class="container prose" style="max-width:820px;">
+        <h2 class="section-title">What borrowers submit</h2>
+        <p>Before closing, have these ready:</p>
+        <ul>
+          <li>The property address and purchase contract, or the price you plan to offer</li>
+          <li>A scope of work and rehab budget, broken out line by line</li>
+          <li>Your after-repair value estimate, with comparable sales if you have them</li>
+          <li>Your exit plan: sell, or refinance with another lender</li>
+        </ul>
+        <p>With each draw request, submit:</p>
+        <ul>
+          <li>The scope lines you completed since the last draw</li>
+          <li>Clear photos of that finished work</li>
+          <li>Any invoices or notes we ask for on that project</li>
+        </ul>
+        <p>We review the request against the approved scope. Photos should show the work itself, not just the outside of the house. If a line item is only partly done, say so. Partial work can be reviewed, but unfinished items are not treated as complete.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container prose" style="max-width:820px;">
+        <h2 class="section-title">Inspection and disbursement timeline</h2>
+        <p>Rehab funds are released after the completed work is verified. That review looks at whether the requested line items match the approved scope and whether the photos or inspection support the request.</p>
+        <p>We do not publish a guaranteed number of days for draw funding. A complete request with clear photos moves faster than a request that is missing line items or pictures. Weather, access to the property, and questions about the scope can also add time. If you have a contractor waiting on funds, request the draw as soon as the phase is done, and call <a href="tel:+14027707950">(402) 770-7950</a> if you need timing on a live project.</p>
+        <p>City pages describe our rehab funding as quick draws. That means we treat draw requests as part of the project, not as an afterthought. It is not a promise that every draw funds on the same day.</p>
+      </div>
+    </section>
+
+    <section style="background:var(--bg-light);">
+      <div class="container prose" style="max-width:820px;">
+        <p class="section-eyebrow">Worked example</p>
+        <h2 class="section-title">Sample Nebraska fix and flip draw schedule</h2>
+        <p>This example uses the same sample deal as our loan cost calculator: a $180,000 purchase, a $40,000 rehab budget, and a $280,000 after-repair value. These figures are an illustration, not a quote.</p>
+        <ul>
+          <li>90% of purchase plus rehab: 0.90 x $180,000 + $40,000 = $202,000</li>
+          <li>70% of ARV: 0.70 x $280,000 = $196,000</li>
+          <li>Max loan amount: $196,000, because the 70% ARV cap is the binding limit</li>
+          <li>Rehab holdback: $40,000</li>
+          <li>Purchase advance at closing: $196,000 minus $40,000 = $156,000</li>
+          <li>Cash toward purchase: $180,000 minus $156,000 = $24,000, plus origination, title, insurance, and other closing costs</li>
+        </ul>
+        <p>A sample 3-draw schedule on the $40,000 holdback:</p>
+        <ul>
+          <li><strong>Draw 1:</strong> Demo, haul-off, and rough plumbing and electrical. Request $12,000. Remaining holdback: $28,000. Draw fee: $250.</li>
+          <li><strong>Draw 2:</strong> Windows, HVAC, and drywall. Request $16,000. Remaining holdback: $12,000. Draw fee: $250.</li>
+          <li><strong>Draw 3:</strong> Finishes, fixtures, and punch list. Request $12,000. Remaining holdback: $0. Draw fee: $250.</li>
+        </ul>
+        <p>Total draw fees in this example: 3 x $250 = $750. Your project may use fewer or more draws. Each request still needs completed work and a review. Origination on this sample loan is 1% of $196,000 = $1,960. The loan cost calculator estimates monthly interest on the approved loan amount. Confirm how interest is billed on your loan before you close.</p>
+        <p>Run your own numbers on the <a href="/hard-money-loan-calculator">loan cost calculator</a> or read the full <a href="/loan-terms-faq">loan terms</a>.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container prose" style="max-width:820px;">
+        <h2 class="section-title">Common draw pitfalls</h2>
+        <ul>
+          <li><strong>Requesting a draw before the work is done.</strong> A draw is for completed line items. Photos of unfinished work slow the review.</li>
+          <li><strong>Sending unclear photos.</strong> Show the finished work, not only a wide shot of the room or the outside of the house.</li>
+          <li><strong>Changing the scope without telling us.</strong> If the house needs a different repair than the approved budget, talk it through before you spend the holdback on a new item.</li>
+          <li><strong>Waiting until cash is gone.</strong> Request the draw when the phase is complete. Contractors often need to be paid on a schedule.</li>
+          <li><strong>Forgetting the $250 draw fee.</strong> Build draw fees into the cash plan, along with interest and holding costs.</li>
+          <li><strong>Underestimating older houses and winter work.</strong> Foundations, electrical, plumbing, and sewer lines show up on many Nebraska rehabs. Exterior work slows down in cold months.</li>
+          <li><strong>Using the holdback for costs outside the rehab.</strong> The rehab holdback is for the approved scope of work.</li>
+        </ul>
+        <p>If this is your first flip, send the contractor plan and the line-by-line budget with the application. We work with investors on a first or second project when the deal, the credit, and the cash in the deal make sense.</p>
+      </div>
+    </section>
+
+    <section id="faq" style="background:var(--bg-light);">
+      <div class="container">
+        <p class="section-eyebrow">Common Questions</p>
+        <h2 class="section-title">Rehab draw FAQs</h2>
+        <div class="faq-list">
+{_faq_html(REHAB_DRAW_FAQS)}
+        </div>
+      </div>
+    </section>
+
+    <section id="cta">
+      <div class="container">
+        <h2>Have a Nebraska Rehab Project?</h2>
+        <p>Tell us about the property, the scope, and your plan. If a short-term business-purpose loan is a fit, we'll walk through the holdback and draws before you commit.</p>
+        <div class="cta-group">
+          <a href="{ctx['APPLY_URL']}" class="btn btn-gold">Apply for a Loan</a>
+          <a href="/pre-qualify" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.4);">Do You Qualify?</a>
+        </div>
+      </div>
+    </section>
+  </main>"""
+    write(f"{slug}.html", page(slug, title, desc, body, ld=[
+        _org_ld(ctx, f"{D}/{slug}", "Good Life Lending guide to how hard money rehab draws work on Nebraska investment properties."),
+        _faq_ld(REHAB_DRAW_FAQS),
+        _crumbs(D, slug, "How Hard Money Rehab Draws Work"),
+    ]))
+
+
 def build_extra(ctx):
     portal_login(ctx)
     guide(ctx)
@@ -940,3 +1247,5 @@ def build_extra(ctx):
     brrrr_loans(ctx)
     ground_up_loans(ctx)
     vs_bank_loans(ctx)
+    local_vs_national(ctx)
+    rehab_draws(ctx)
