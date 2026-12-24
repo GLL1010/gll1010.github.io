@@ -60,7 +60,7 @@ and `AREAS`. Only build pages for towns with real deals or real search demand.
 ## GoHighLevel embeds (don't break these)
 
 - **Instant Quote survey** `T2gbIv97b8rukjUzvRkV`: homepage contact section + every market page. Submissions fire the GHL workflow "Landing Page Survey Automation (Google ads)" (alert to Josh, `google ads` tag, nurture emails). It redirects to `https://goodlife-lending.com/thank-you`, so **keep the `/thank-you` page**.
-- **Loan Request form** `XGMTCOitb0seEcEmT0dB`: on `/apply`. No workflow attached.
+- **Loan Request form** `XGMTCOitb0seEcEmT0dB`: formerly on `/apply`. `/apply` now redirects to the Lendr application (`APPLY_URL`). No workflow was attached.
 - On the homepage the survey is injected by a scroll-triggered loader (`DEFERRED_SURVEY` in build.py). **Never put `loading="lazy"` on a GHL iframe**: GHL's `form_embed.js` hides it off-screen until it loads, so it never loads and the card goes blank.
 - Survey look (fonts, colors, padding) is set inside GHL's survey builder, separately for desktop and mobile.
 
@@ -85,7 +85,7 @@ and GHL external tracking. Redirect stubs intentionally have none.
   Keep them from competing.
 - After adding or changing pages: bump `LASTMOD` in build.py, then in Google Search Console resubmit
   `https://goodlife-lending.com/sitemap.xml` and use URL Inspection → Request indexing on the new/changed URLs.
-- Old GHL URLs are redirect stubs (`/home`, `/blog`, `/watch-party`, `/kearny-...`, `/real-estate-generic-005-12w/*` via 404.html).
+- Old GHL URLs are redirect stubs (`/home`, `/apply`, `/blog`, `/watch-party`, `/kearny-...`, `/real-estate-generic-005-12w/*` via 404.html). `/apply` redirects to the Lendr application and is not in the sitemap.
 
 ## DNS (GoDaddy)
 
