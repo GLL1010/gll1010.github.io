@@ -127,10 +127,13 @@ CITY_COPY = {
             ("Do you fund long-term rental loans near UNK?", "No. We do not offer long-term rental loans. We can fund a short-term purchase and rehab if the deal works. If you plan to keep the house as a rental, you refinance that long-term loan with another lender after the work is done."),
             ("Do you lend in towns around Kearney?", "Yes. That includes Lexington, Holdrege, Minden, Gibbon and the rest of central and western Nebraska."),
             ("How do I get started?", "Fill out the quick quote form on this page or start a full application. We'll follow up within one business day."),
+            ("What are the loan terms for a Kearney hard money loan?", "Up to 90% of purchase plus 100% of rehab, capped at 70% ARV. Rate is 18%, interest-only, with 60-day minimum interest. Term is 6 months. Origination is 1 point ($1,000 minimum). Draw fee is $250. Soft credit pull only. Business-purpose only. Funding in as little as 5 days from approval."),
+            ("How is a Kearney hard money loan different from a bank loan?", "A bank loan is often the better fit for a long-term hold, a turnkey house, a slower close, or an owner-occupied purchase. A Kearney hard money loan is built for a short-term investment deal that needs a faster close or rehab draws. See the hard money vs bank loans page for the side-by-side comparison."),
+            ("Do you do a hard credit pull in Kearney?", "No. We use a soft credit pull only. Decent credit is still one of the three things we look for, along with real cash in the deal and a solid opportunity."),
         ],
     },
     "columbus-hard-money-lenders": {
-        "intro": "Columbus investors work on local relationships, not out-of-state lenders. Good Life Lending has funded several deals in Columbus, including for repeat borrowers, with funding in as little as 5 days from approval.",
+        "intro": "Columbus investors work on local relationships, not out-of-state lenders. Good Life Lending has funded several deals in Columbus, including for repeat borrowers, with funding in as little as 5 days from approval. We do not offer long-term rental loans.",
         "heading": "Investing in Columbus Real Estate",
         "paragraphs": [
             "Columbus sits where the Loup and Platte rivers meet, with a strong manufacturing job base and a Central Community College campus. Steady employment keeps demand up for solid, affordable homes, from starter houses near downtown to family homes on the edges of town.",
@@ -148,6 +151,9 @@ CITY_COPY = {
             ("Do you lend in Columbus and Platte County?", "Yes. We've funded several deals in Columbus and lend throughout Platte County and the surrounding area, including Schuyler, David City, Humphrey and Albion."),
             ("Do you lend on townhomes and condos in Columbus?", "We look at them case by case. What matters is the property, the numbers and your plan for it. Tell us about the deal and we'll give you a straight answer."),
             ("Do I need to come to Lincoln to close?", "No. Our process is 100% digital, so it works the same in Columbus as it does in Lincoln."),
+            ("What are the loan terms for a Columbus hard money loan?", "Up to 90% of purchase plus 100% of rehab, capped at 70% ARV. Rate is 18%, interest-only, with 60-day minimum interest. Term is 6 months. Origination is 1 point ($1,000 minimum). Draw fee is $250. Soft credit pull only. Business-purpose only. Funding in as little as 5 days from approval."),
+            ("Do you offer long-term rental loans in Columbus?", "No. We do not offer long-term rental loans, owner-occupied loans or consumer loans. We fund fix and flip loans and BRRRR purchase and rehab. If you keep the property, you refinance the long-term loan with another lender."),
+            ("How is a Columbus hard money loan different from a bank loan?", "A bank loan is often the better fit for a long-term hold, a turnkey house, a slower close, or an owner-occupied purchase. A Columbus hard money loan is built for a short-term investment deal that needs a faster close or rehab draws. See the hard money vs bank loans page for the side-by-side comparison."),
         ],
     },
     "norfolk-hard-money-lenders": {
@@ -169,10 +175,13 @@ CITY_COPY = {
             ("Do you finance duplexes and small multifamily in Norfolk?", "Yes. We've funded small multifamily rehabs in Norfolk. We look at the property, your rehab plan, your exit and the cash you're bringing. We do not offer long-term rental loans."),
             ("Do you lend outside Norfolk?", "Yes. We lend throughout northeast Nebraska, including Madison, Wayne, Pierce, Stanton and Plainview."),
             ("What do I need to qualify?", "Decent credit, real cash in the deal and a solid opportunity. We weigh the deal and the person behind it together."),
+            ("What are the loan terms for a Norfolk hard money loan?", "Up to 90% of purchase plus 100% of rehab, capped at 70% ARV. Rate is 18%, interest-only, with 60-day minimum interest. Term is 6 months. Origination is 1 point ($1,000 minimum). Draw fee is $250. Soft credit pull only. Business-purpose only. Funding in as little as 5 days from approval."),
+            ("Do you offer long-term rental loans in Norfolk?", "No. We do not offer long-term rental loans, owner-occupied loans or consumer loans. We fund fix and flip loans and BRRRR purchase and rehab. If you keep the property, you refinance the long-term loan with another lender."),
+            ("How is a Norfolk hard money loan different from a bank loan?", "A bank loan is often the better fit for a long-term hold, a turnkey house, a slower close, or an owner-occupied purchase. A Norfolk hard money loan is built for a short-term investment deal that needs a faster close or rehab draws. See the hard money vs bank loans page for the side-by-side comparison."),
         ],
     },
     "beatrice-hard-money-lenders": {
-        "intro": "Beatrice sits about 40 miles south of Lincoln: close enough that plenty of Lincoln investors buy here, and far enough that prices stay friendlier. Good Life Lending has funded several Beatrice deals, with funding in as little as 5 days from approval.",
+        "intro": "Beatrice sits about 40 miles south of Lincoln: close enough that plenty of Lincoln investors buy here, and far enough that prices stay friendlier. Good Life Lending has funded several Beatrice deals, with funding in as little as 5 days from approval. We do not offer long-term rental loans.",
         "heading": "Investing in Beatrice Real Estate",
         "paragraphs": [
             "Beatrice is the Gage County seat, along the Big Blue River, with steady demand from local employers, Southeast Community College and families who want small-town prices within reach of Lincoln.",
@@ -190,6 +199,9 @@ CITY_COPY = {
             ("Do you lend in Beatrice and Gage County?", "Yes. We've funded several deals in Beatrice and lend throughout southeast Nebraska, including Wymore, Fairbury and Tecumseh."),
             ("I live in Lincoln. Can I flip a house in Beatrice?", "Absolutely. Plenty of Lincoln investors buy in Beatrice. We look at the property, your rehab plan and your numbers the same way wherever you live."),
             ("How fast can you fund a Beatrice deal?", "As little as 5 days from approval to funding. Title and appraisal timing can move that a little, but we work hard not to be the holdup."),
+            ("What are the loan terms for a Beatrice hard money loan?", "Up to 90% of purchase plus 100% of rehab, capped at 70% ARV. Rate is 18%, interest-only, with 60-day minimum interest. Term is 6 months. Origination is 1 point ($1,000 minimum). Draw fee is $250. Soft credit pull only. Business-purpose only. Funding in as little as 5 days from approval."),
+            ("Do you offer long-term rental loans in Beatrice?", "No. We do not offer long-term rental loans, owner-occupied loans or consumer loans. We fund fix and flip loans and BRRRR purchase and rehab. If you keep the property, you refinance the long-term loan with another lender."),
+            ("How is a Beatrice hard money loan different from a bank loan?", "A bank loan is often the better fit for a long-term hold, a turnkey house, a slower close, or an owner-occupied purchase. A Beatrice hard money loan is built for a short-term investment deal that needs a faster close or rehab draws. See the hard money vs bank loans page for the side-by-side comparison."),
         ],
     },
 }

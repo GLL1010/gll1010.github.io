@@ -13,6 +13,7 @@ Good Life Lending funds Nebraska investment property deals in as little as 5 day
 - Term: 6 months; 90-day extension available for 1 point ($1,000 minimum)
 - Origination fee: 1 point ($1,000 minimum)
 - Draw fee: $250 per rehab draw
+- Other fees: No junk or hidden underwriting fees
 - Credit check: Soft credit pull only
 - Construction / land: Ground-up construction considered case by case; land equity toward down payment considered case by case; experienced builders may act as their own GC case by case
 - Brokers: Works with commercial brokers (including non-NMLS); broker fee protection available as an optional add-on (up to 2% paid at closing)
@@ -39,9 +40,11 @@ Terms are subject to underwriting and approval. This file is a summary, not a co
 - [Beatrice](https://goodlife-lending.com/beatrice-hard-money-lenders)
 - [Loan Terms & FAQ](https://goodlife-lending.com/loan-terms-faq)
 - [Nebraska Hard Money Loan Cost Calculator](https://goodlife-lending.com/hard-money-loan-calculator): Estimate max loan, origination, 18% interest-only payments, draw fees, optional extension, and cash needed at closing using Good Life Lending's verified terms.
+- [Hard Money vs Bank Loans in Nebraska](https://goodlife-lending.com/hard-money-vs-bank-loans-nebraska): When a short-term hard money loan fits a Nebraska investment deal, and when a traditional bank loan is the better fit.
 - [Nebraska BRRRR Loans](https://goodlife-lending.com/nebraska-brrrr-loans): Good Life Lending finances the buy and rehab phases of a Nebraska BRRRR project. It does not offer the long-term rental loan after refinance.
 - [Nebraska Ground-Up Construction Loans](https://goodlife-lending.com/nebraska-ground-up-construction-loans): Ground-up construction is considered case by case, including land equity toward the down payment and whether an experienced builder may act as their own GC.
 - [Deal Spotlights](https://goodlife-lending.com/deal-spotlights)
 - [Recently Funded](https://goodlife-lending.com/recently-funded)
 - [Nebraska Fix and Flip Loan Guide](https://goodlife-lending.com/nebraska-fix-and-flip-loan-guide)
 - [Do You Qualify](https://goodlife-lending.com/pre-qualify)
+- [Full LLM context](https://goodlife-lending.com/llms-full.txt): Complete loan terms, eligibility, markets, Q&A, and canonical URL index.

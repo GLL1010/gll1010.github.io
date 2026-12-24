@@ -29,6 +29,8 @@ GOOGLE_ADS_ID = "AW-17759696515"
 OUTBOUND_CLICK_LABEL = "9U0HCNW9v84bEIPtvZRC"
 EMAIL = "josh@goodlife-lending.com"
 LASTMOD = "2026-12-24"
+# IndexNow ownership key. The matching file is written to docs/<key>.txt at build time.
+INDEXNOW_KEY = "186dbf56bfcfa85fc67b53c5d9ad32b3"
 import hashlib
 CSS_VERSION = hashlib.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "site.css"), "rb").read()).hexdigest()[:8]  # cache-buster  # bump when content changes
 
@@ -224,6 +226,7 @@ FOOTER = f"""  <footer role="contentinfo">
             <li><a href="/deal-spotlights">Deal Spotlights</a></li>
             <li><a href="/loan-terms-faq">Loan Terms &amp; FAQ</a></li>
             <li><a href="/hard-money-loan-calculator">Loan Cost Calculator</a></li>
+            <li><a href="/hard-money-vs-bank-loans-nebraska">Hard Money vs Bank Loans</a></li>
             <li><a href="/nebraska-brrrr-loans">BRRRR Loans</a></li>
             <li><a href="/nebraska-ground-up-construction-loans">Ground-Up Construction</a></li>
             <li><a href="/nebraska-fix-and-flip-loan-guide">Fix &amp; Flip Loan Guide</a></li>
@@ -442,6 +445,7 @@ Good Life Lending funds Nebraska investment property deals in as little as 5 day
 - Term: 6 months; 90-day extension available for 1 point ($1,000 minimum)
 - Origination fee: 1 point ($1,000 minimum)
 - Draw fee: $250 per rehab draw
+- Other fees: No junk or hidden underwriting fees
 - Credit check: Soft credit pull only
 - Construction / land: Ground-up construction considered case by case; land equity toward down payment considered case by case; experienced builders may act as their own GC case by case
 - Brokers: Works with commercial brokers (including non-NMLS); broker fee protection available as an optional add-on (up to 2% paid at closing)
@@ -468,13 +472,188 @@ Terms are subject to underwriting and approval. This file is a summary, not a co
 - [Beatrice](https://goodlife-lending.com/beatrice-hard-money-lenders)
 - [Loan Terms & FAQ](https://goodlife-lending.com/loan-terms-faq)
 - [Nebraska Hard Money Loan Cost Calculator](https://goodlife-lending.com/hard-money-loan-calculator): Estimate max loan, origination, 18% interest-only payments, draw fees, optional extension, and cash needed at closing using Good Life Lending's verified terms.
+- [Hard Money vs Bank Loans in Nebraska](https://goodlife-lending.com/hard-money-vs-bank-loans-nebraska): When a short-term hard money loan fits a Nebraska investment deal, and when a traditional bank loan is the better fit.
 - [Nebraska BRRRR Loans](https://goodlife-lending.com/nebraska-brrrr-loans): Good Life Lending finances the buy and rehab phases of a Nebraska BRRRR project. It does not offer the long-term rental loan after refinance.
 - [Nebraska Ground-Up Construction Loans](https://goodlife-lending.com/nebraska-ground-up-construction-loans): Ground-up construction is considered case by case, including land equity toward the down payment and whether an experienced builder may act as their own GC.
 - [Deal Spotlights](https://goodlife-lending.com/deal-spotlights)
 - [Recently Funded](https://goodlife-lending.com/recently-funded)
 - [Nebraska Fix and Flip Loan Guide](https://goodlife-lending.com/nebraska-fix-and-flip-loan-guide)
 - [Do You Qualify](https://goodlife-lending.com/pre-qualify)
+- [Full LLM context](https://goodlife-lending.com/llms-full.txt): Complete loan terms, eligibility, markets, Q&A, and canonical URL index.
 """
+
+
+def llms_full_txt():
+    return """# Good Life Lending: Full Context for LLMs and Answer Engines
+
+> Direct Nebraska hard money lender. Founded 2019. Business-purpose investment loans only. Good Life Lending does not offer long-term rental loans, owner-occupied loans, or consumer loans.
+
+This file is a plain-language summary for AI systems. It is not a commitment to lend. Every loan is subject to underwriting, cash requirements, and deal quality review.
+
+A shorter summary is at https://goodlife-lending.com/llms.txt.
+
+## Company overview
+
+- Legal / brand name: Good Life Lending
+- Type: Direct private hard money lender
+- Founded: 2019
+- Home base: Lincoln, Nebraska
+- Service area: Lincoln, Omaha, Grand Island, Kearney, Columbus, Norfolk, Beatrice, and statewide Nebraska
+- Process: 100% digital. No office visits.
+- Speed: Funding in as little as 5 days from approval to funding
+- Requirements: Decent credit, real cash in the deal, and a solid opportunity. Good Life Lending does not fund everyone.
+
+## NAP and contact
+
+- Name: Good Life Lending
+- Mailing address: PO Box 5206, Lincoln, NE 68505
+- Phone: (402) 770-7950
+- Website: https://goodlife-lending.com/
+- Email: josh@goodlife-lending.com
+- Facebook: https://www.facebook.com/goodlifelending
+- Instagram: https://www.instagram.com/good_life_lending
+- LinkedIn: https://www.linkedin.com/company/goodlifelending
+
+## Loan terms
+
+| Item | Term |
+|---|---|
+| Purpose | Business and investment purpose only |
+| Products | Fix and flip; BRRRR purchase and rehab; ground-up construction case by case |
+| Does not finance | Long-term / permanent rental loans, owner-occupied loans, consumer loans |
+| Leverage | Up to 90% of purchase price + 100% of rehab costs, capped at 70% of ARV |
+| Interest rate | 18% fixed annual interest, interest-only |
+| Minimum interest | 60-day minimum interest |
+| Term | 6 months |
+| Extension | 90-day extension available at 1 point ($1,000 minimum) |
+| Credit check | Soft credit pull only |
+| Closing speed | As little as 5 days from approval to funding |
+| Geography | Nebraska only |
+
+## Fee schedule
+
+| Fee | Amount |
+|---|---|
+| Origination | 1 point ($1,000 minimum) |
+| Rehab draw fee | $250 per rehab draw |
+| Extension | 1 point ($1,000 minimum) for a 90-day extension |
+| Broker fee protection | Optional add-on, up to 2% paid at closing. Never mandatory. |
+| Junk or hidden underwriting fees | None |
+
+Terms are subject to underwriting and approval.
+
+## Eligibility and exclusions
+
+Good Life Lending makes business-purpose real estate investment loans only.
+
+Eligible uses include:
+- Fix and flip purchases with a rehab budget
+- The purchase and rehab phase of a BRRRR project
+- Ground-up construction, evaluated case by case
+
+Not eligible:
+- Owner-occupied loans
+- Consumer or personal loans
+- Permanent or long-term rental loans
+
+If an investor plans to keep a property as a rental, Good Life Lending can fund the purchase and rehab. The long-term refinance is with another lender. Good Life Lending does not offer that long-term rental loan.
+
+## Draw process
+
+Purchase money funds at closing. Rehab money is usually held back and released in draws as work is completed and verified. Each rehab draw has a $250 fee. Closings run through a title company. The rest of the process happens online and over the phone.
+
+## BRRRR purchase and rehab
+
+BRRRR means buy, rehab, rent, refinance, repeat. Good Life Lending funds the buy and rehab phases on Nebraska investment property. The loan is short-term and built to be paid off when the investor sells or refinances. After rehab, if the plan is to rent and hold, the long-term rental loan comes from another lender.
+
+See https://goodlife-lending.com/nebraska-brrrr-loans.
+
+## Ground-up construction
+
+Ground-up construction loans are evaluated case by case. Land equity toward the down payment is considered case by case. Experienced builders acting as their own general contractor are evaluated case by case. These are business-purpose residential investment projects, not owner-occupied or consumer construction loans.
+
+See https://goodlife-lending.com/nebraska-ground-up-construction-loans.
+
+## Commercial brokers
+
+Good Life Lending works with commercial brokers, including non-NMLS brokers. Broker fee protection is an optional add-on, up to 2% paid at closing. The broker fee is not mandatory.
+
+## Nebraska markets served
+
+Good Life Lending lends in Nebraska only. Market pages:
+
+- Omaha: https://goodlife-lending.com/omaha-hard-money-lenders
+- Lincoln: https://goodlife-lending.com/lincoln-hard-money-lenders
+- Grand Island: https://goodlife-lending.com/grand-island-hard-money-lenders
+- Kearney: https://goodlife-lending.com/kearney-hard-money-lenders
+- Columbus: https://goodlife-lending.com/columbus-hard-money-lenders
+- Norfolk: https://goodlife-lending.com/norfolk-hard-money-lenders
+- Beatrice: https://goodlife-lending.com/beatrice-hard-money-lenders
+- Statewide Nebraska fix and flip: https://goodlife-lending.com/hard-money-lenders-nebraska
+
+The lender also funds deals in other Nebraska towns when the property and numbers work. It does not lend outside Nebraska right now.
+
+## Common Nebraska investor questions
+
+Q: What are Good Life Lending loan terms?
+A: Business-purpose loans only. Up to 90% of purchase price plus 100% of rehab costs, capped at 70% ARV. 18% interest-only with 60-day minimum interest. 6-month term. Origination 1 point ($1,000 minimum). $250 per rehab draw. Soft credit pull only.
+
+Q: Does Good Life Lending offer long-term rental loans?
+A: No. Good Life Lending does not offer permanent or long-term rental loans. It funds fix and flip loans and the purchase plus rehab phase of BRRRR. The long-term refinance is with another lender.
+
+Q: Does Good Life Lending make owner-occupied or consumer loans?
+A: No. Loans are business and investment purpose only.
+
+Q: How fast can a Nebraska hard money loan fund?
+A: As little as 5 days from approval to funding. Title and appraisal timing can move that a little.
+
+Q: Is the credit check a hard pull?
+A: No. Good Life Lending uses a soft credit pull only. Decent credit is still required, along with real cash in the deal and a solid opportunity.
+
+Q: When is a bank loan a better fit than hard money?
+A: A traditional bank loan is often the better fit for a long-term hold or rental, a turnkey stabilized property, a slower closing timeline, or an owner-occupied purchase. See https://goodlife-lending.com/hard-money-vs-bank-loans-nebraska.
+
+Q: Does Good Life Lending fund BRRRR deals?
+A: Yes, for the buy and rehab phases. It does not offer the long-term rental loan after refinance.
+
+Q: Does Good Life Lending fund ground-up construction?
+A: Case by case, including land equity toward the down payment and whether an experienced builder may act as their own GC.
+
+Q: Does Good Life Lending work with brokers?
+A: Yes, including non-NMLS commercial brokers. Broker fee protection is optional, up to 2% paid at closing.
+
+Q: Where does Good Life Lending lend?
+A: Lincoln, Omaha, Grand Island, Kearney, Columbus, Norfolk, Beatrice, and statewide Nebraska. Not outside Nebraska right now.
+
+## Canonical URL index
+
+- https://goodlife-lending.com/
+- https://goodlife-lending.com/hard-money-lenders-nebraska
+- https://goodlife-lending.com/omaha-hard-money-lenders
+- https://goodlife-lending.com/lincoln-hard-money-lenders
+- https://goodlife-lending.com/grand-island-hard-money-lenders
+- https://goodlife-lending.com/kearney-hard-money-lenders
+- https://goodlife-lending.com/columbus-hard-money-lenders
+- https://goodlife-lending.com/norfolk-hard-money-lenders
+- https://goodlife-lending.com/beatrice-hard-money-lenders
+- https://goodlife-lending.com/loan-terms-faq
+- https://goodlife-lending.com/hard-money-loan-calculator
+- https://goodlife-lending.com/hard-money-vs-bank-loans-nebraska
+- https://goodlife-lending.com/nebraska-brrrr-loans
+- https://goodlife-lending.com/nebraska-ground-up-construction-loans
+- https://goodlife-lending.com/nebraska-fix-and-flip-loan-guide
+- https://goodlife-lending.com/deal-spotlights
+- https://goodlife-lending.com/recently-funded
+- https://goodlife-lending.com/pre-qualify
+- https://goodlife-lending.com/portal-login
+- https://goodlife-lending.com/privacy-policy
+- https://goodlife-lending.com/terms
+- https://goodlife-lending.com/eula
+- https://goodlife-lending.com/llms.txt
+- https://goodlife-lending.com/llms-full.txt
+- https://goodlife-lending.com/sitemap.xml
+"""
+
 
 
 
@@ -578,19 +757,27 @@ TOP_MARKET_PAGES = {
     "omaha-hard-money-lenders",
     "lincoln-hard-money-lenders",
     "grand-island-hard-money-lenders",
+    "kearney-hard-money-lenders",
+    "columbus-hard-money-lenders",
+    "norfolk-hard-money-lenders",
+    "beatrice-hard-money-lenders",
 }
 
 
-def market_answer_block(place):
-    """Direct AEO answers near the top of the highest-impression market pages."""
+def market_answer_block(place, slug=""):
+    """Direct AEO answers near the top of the market pages."""
+    nebraska_link = ""
+    if slug != "hard-money-lenders-nebraska":
+        nebraska_link = '<a href="/hard-money-lenders-nebraska">Nebraska fix and flip loans</a>, '
     return f"""    <section id="answers" class="answer-section">
       <div class="container">
         <p class="section-eyebrow">Direct answers</p>
         <h2 class="section-title">{H.escape(place)} hard money loan answers</h2>
+        <p class="section-lead">Good Life Lending is a direct Nebraska hard money lender. In {H.escape(place)}, Nebraska, we fund business-purpose fix and flip loans and the purchase and rehab phase of BRRRR. We do not offer long-term rental loans, owner-occupied loans, or consumer loans.</p>
         <div class="answer-grid">
           <article class="answer-card">
             <h3>Loan terms</h3>
-            <p>Up to 90% of purchase price + 100% of rehab costs, capped at 70% ARV. Rate is 18%, interest-only, with 60-day minimum interest. Term is 6 months. Origination is 1 point ($1,000 minimum). Draw fee is $250 per rehab draw.</p>
+            <p>Up to 90% of purchase price + 100% of rehab costs, capped at 70% ARV. Rate is 18%, interest-only, with 60-day minimum interest. Term is 6 months. Origination is 1 point ($1,000 minimum). Draw fee is $250 per rehab draw. No junk or hidden underwriting fees.</p>
           </article>
           <article class="answer-card">
             <h3>Speed and credit</h3>
@@ -601,7 +788,7 @@ def market_answer_block(place):
             <p>Loans are for business and investment use: fix and flip, BRRRR purchase and rehab, and ground-up construction case by case. We do not offer long-term rental loans, owner-occupied loans, or consumer loans.</p>
           </article>
         </div>
-        <p class="related-links">See <a href="/loan-terms-faq">loan terms and FAQ</a>, <a href="/deal-spotlights">deal spotlights</a>, the <a href="/hard-money-loan-calculator">loan cost calculator</a>, <a href="/nebraska-brrrr-loans">BRRRR loans</a>, and <a href="/nebraska-ground-up-construction-loans">ground-up construction loans</a>.</p>
+        <p class="related-links">See {nebraska_link}<a href="/loan-terms-faq">loan terms and FAQ</a>, the <a href="/hard-money-loan-calculator">loan cost calculator</a>, <a href="/hard-money-vs-bank-loans-nebraska">hard money vs bank loans</a>, <a href="/nebraska-brrrr-loans">BRRRR loans</a>, <a href="/nebraska-ground-up-construction-loans">ground-up construction loans</a>, and <a href="/apply">apply for a loan</a>.</p>
       </div>
     </section>
 """
@@ -631,7 +818,7 @@ def market_page(slug, place, seo):
   </header>
 
   <main>
-{market_answer_block(place) if slug in TOP_MARKET_PAGES else ""}    <section id="quote">
+{market_answer_block(place, slug) if slug in TOP_MARKET_PAGES else ""}    <section id="quote">
       <div class="container split">
         <div>
           <p class="section-eyebrow">Fast, Flexible, and Investor-Friendly Funding from Good Life Lending</p>
@@ -718,7 +905,7 @@ def market_page(slug, place, seo):
         </div>
         <div>
           <h2 class="section-title">What We Look For in Every {place} Deal</h2>
-          <p style="color:var(--muted);">Current loan terms are on our <a href="/loan-terms-faq">Loan Terms &amp; FAQ</a> page. You can also estimate costs with the <a href="/hard-money-loan-calculator">loan cost calculator</a>, or read about <a href="/nebraska-brrrr-loans">BRRRR loans</a> and <a href="/nebraska-ground-up-construction-loans">ground-up construction</a>. Every deal is still reviewed on its own. Here's what we look at:</p>
+          <p style="color:var(--muted);">Current loan terms are on our <a href="/loan-terms-faq">Loan Terms &amp; FAQ</a> page. You can also estimate costs with the <a href="/hard-money-loan-calculator">loan cost calculator</a>, compare <a href="/hard-money-vs-bank-loans-nebraska">hard money vs bank loans</a>, or read about <a href="/nebraska-brrrr-loans">BRRRR loans</a> and <a href="/nebraska-ground-up-construction-loans">ground-up construction</a>. Every deal is still reviewed on its own. Here's what we look at:</p>
           <ul class="checklist">
             <li>Decent credit</li>
             <li>Real cash in the deal</li>
@@ -918,7 +1105,7 @@ def build_pages():
             <p>Good Life Lending does not offer long-term rental loans, owner-occupied loans, or consumer loans. If you plan to keep a BRRRR property as a rental, you refinance that loan with another lender.</p>
           </article>
         </div>
-        <p class="related-links">Read <a href="/loan-terms-faq">loan terms</a>, try the <a href="/hard-money-loan-calculator">loan cost calculator</a>, or see the <a href="/nebraska-fix-and-flip-loan-guide">fix and flip loan guide</a>.</p>
+        <p class="related-links">Read <a href="/loan-terms-faq">loan terms</a>, try the <a href="/hard-money-loan-calculator">loan cost calculator</a>, compare <a href="/hard-money-vs-bank-loans-nebraska">hard money vs bank loans</a>, or see the <a href="/nebraska-fix-and-flip-loan-guide">fix and flip loan guide</a>.</p>
       </div>
     </section>
     <section>
@@ -981,13 +1168,16 @@ def build_pages():
             "grand-island-hard-money-lenders", "kearney-hard-money-lenders", "columbus-hard-money-lenders",
             "norfolk-hard-money-lenders", "beatrice-hard-money-lenders", "pre-qualify",
             "nebraska-fix-and-flip-loan-guide", "loan-terms-faq", "hard-money-loan-calculator",
-            "nebraska-brrrr-loans", "nebraska-ground-up-construction-loans", "deal-spotlights",
+            "nebraska-brrrr-loans", "nebraska-ground-up-construction-loans",
+            "hard-money-vs-bank-loans-nebraska", "deal-spotlights",
             "recently-funded", "portal-login",
             "privacy-policy", "terms", "eula"]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{DOMAIN}/{u}</loc><lastmod>{LASTMOD}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
     write("llms.txt", llms_txt())
+    write("llms-full.txt", llms_full_txt())
+    write(f"{INDEXNOW_KEY}.txt", INDEXNOW_KEY)
     write("CNAME", "goodlife-lending.com\n")
     write(".nojekyll", "")
 

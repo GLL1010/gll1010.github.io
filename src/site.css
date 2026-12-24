@@ -1096,6 +1096,22 @@
     .calc-dl dd { margin: 0; font-weight: 800; color: var(--navy); white-space: nowrap; }
     .calc-total dt, .calc-total dd { color: var(--text); font-size: 16px; }
     .calc-flag { background: var(--orange-light); color: var(--navy); border-radius: 10px; padding: 12px 14px; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+    .compare-wrap { overflow-x: auto; margin: 16px 0 8px; }
+    .compare-table { width: 100%; min-width: 640px; border-collapse: collapse; margin: 8px 0 16px; }
+    .compare-table th, .compare-table td { padding: 12px 14px; border-bottom: 1px solid var(--border); font-size: 15px; vertical-align: top; text-align: left; }
+    .compare-table th { background: var(--bg-light); color: var(--navy); font-weight: 800; }
+    .compare-table td:first-child { font-weight: 700; color: var(--navy); width: 24%; }
+    @media (max-width: 700px) {
+      .compare-wrap { overflow-x: visible; }
+      .compare-table, .compare-table tbody, .compare-table tr, .compare-table td { display: block; width: 100%; min-width: 0; }
+      .compare-table { min-width: 0; }
+      .compare-table thead { display: none; }
+      .compare-table tr { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 8px 4px 4px; margin-bottom: 12px; }
+      .compare-table td { border-bottom: none; padding: 8px 14px; }
+      .compare-table td:first-child { width: auto; padding-bottom: 4px; }
+      .compare-table td:nth-child(2)::before { content: "Traditional bank loan: "; font-weight: 800; color: var(--navy); }
+      .compare-table td:nth-child(3)::before { content: "Good Life Lending: "; font-weight: 800; color: var(--navy); }
+    }
     @media (max-width: 900px) {
       .answer-grid, .calc-layout { grid-template-columns: 1fr; }
     }

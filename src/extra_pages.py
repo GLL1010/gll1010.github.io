@@ -1,6 +1,6 @@
 """Extra pages: portal login, Nebraska fix & flip guide, recently funded deals,
-loan terms & FAQ, deal spotlights, loan cost calculator, BRRRR loans, and
-ground-up construction loans.
+loan terms & FAQ, deal spotlights, loan cost calculator, BRRRR loans,
+ground-up construction loans, and hard money vs bank loans.
 
 Brand rules: Josh's voice, no superlatives, no em dashes, no office visits,
 no borrower names or addresses. Verified loan terms are published on
@@ -140,6 +140,7 @@ def guide(ctx):
             <li><strong>Cost.</strong> Hard money costs more than a bank loan. You're paying for speed and convenience, so the deal has to have enough margin to cover it.</li>
           </ul>
           <p>I got cut off by my bank once when my income didn't look right on paper. That's a big part of why Good Life Lending looks at the person and the deal together.</p>
+          <p>For a side-by-side look at closing speed, rehab draws, property condition, credit checks, cost, term, exit, and owner-occupied eligibility, see <a href="/hard-money-vs-bank-loans-nebraska">hard money vs bank loans in Nebraska</a>.</p>
 
           <h2 id="look-for">What we look for</h2>
           <p>We're selective. That isn't gatekeeping; it's how we make sure our borrowers succeed. Every deal we fund has these:</p>
@@ -334,6 +335,7 @@ def loan_terms_faq(ctx):
         ("Term", "6 months; 90-day extension available for 1 point ($1,000 minimum)"),
         ("Origination fee", "1 point ($1,000 minimum)"),
         ("Draw fee", "$250 per rehab draw"),
+        ("Other fees", "No junk or hidden underwriting fees"),
         ("Credit check", "Soft credit pull only"),
         ("Construction / land", "Ground-up construction considered case by case; land equity toward down payment considered case by case; experienced builders may act as their own GC case by case"),
         ("Brokers", "Works with commercial brokers (including non-NMLS); broker fee protection available as an optional add-on (up to 2% paid at closing)"),
@@ -369,7 +371,7 @@ def loan_terms_faq(ctx):
         <div class="faq-list">
 {_faq_html(LOAN_FAQS)}
         </div>
-        <p style="margin-top:24px;">Have a deal to talk through? Call <a href="tel:+14027707950"><strong>{H.escape(ctx["PHONE"])}</strong></a> or <a href="/#contact"><strong>get an instant quote</strong></a>. You can also estimate costs on the <a href="/hard-money-loan-calculator"><strong>loan cost calculator</strong></a>, or read about <a href="/nebraska-brrrr-loans"><strong>BRRRR loans</strong></a> and <a href="/nebraska-ground-up-construction-loans"><strong>ground-up construction</strong></a>.</p>
+        <p style="margin-top:24px;">Have a deal to talk through? Call <a href="tel:+14027707950"><strong>{H.escape(ctx["PHONE"])}</strong></a> or <a href="/#contact"><strong>get an instant quote</strong></a>. You can also estimate costs on the <a href="/hard-money-loan-calculator"><strong>loan cost calculator</strong></a>, compare <a href="/hard-money-vs-bank-loans-nebraska"><strong>hard money vs bank loans</strong></a>, or read about <a href="/nebraska-brrrr-loans"><strong>BRRRR loans</strong></a> and <a href="/nebraska-ground-up-construction-loans"><strong>ground-up construction</strong></a>.</p>
       </div>
     </section>
 
@@ -523,7 +525,7 @@ def calculator(ctx):
           <li>Total estimated financing cost: $1,960 + $14,700 + $750 = $17,410</li>
         </ul>
         <p>Good Life Lending terms used here: up to 90% of purchase price + 100% of rehab costs, capped at 70% ARV; 18% interest-only with 60-day minimum interest; 6-month term; origination 1 point ($1,000 minimum); $250 per rehab draw; optional 90-day extension for 1 point ($1,000 minimum). Soft credit pull only. Business-purpose loans only. We do not offer long-term rental loans.</p>
-        <p>See the full term sheet on <a href="/loan-terms-faq">Loan Terms &amp; FAQ</a>, BRRRR purchase and rehab on <a href="/nebraska-brrrr-loans">Nebraska BRRRR loans</a>, or start with the <a href="/pre-qualify">60-second check</a>.</p>
+        <p>See the full term sheet on <a href="/loan-terms-faq">Loan Terms &amp; FAQ</a>, compare <a href="/hard-money-vs-bank-loans-nebraska">hard money vs bank loans</a>, read about BRRRR purchase and rehab on <a href="/nebraska-brrrr-loans">Nebraska BRRRR loans</a>, or start with the <a href="/pre-qualify">60-second check</a>.</p>
       </div>
     </section>
 
@@ -788,6 +790,146 @@ def ground_up_loans(ctx):
     ]))
 
 
+VS_BANK_FAQS = [
+    ("What is the difference between a hard money loan and a bank loan in Nebraska?",
+     "A hard money loan is short-term, business-purpose financing built for an investment property that needs work or a fast close. A bank loan is usually longer-term, cheaper, and slower, and it often requires a property in livable condition plus more income paperwork."),
+    ("When is a bank loan the better fit?",
+     "A traditional bank loan is often the better fit for a long-term hold or rental, a turnkey stabilized property, a slower closing timeline, or an owner-occupied purchase. Good Life Lending does not offer those loans."),
+    ("When does a Nebraska hard money loan make more sense?",
+     "Hard money can make sense when the house needs rehab, the seller wants a fast close, or the deal is a short-term investment project. The higher cost has to fit the margin. Funding can happen in as little as 5 days from approval."),
+    ("What does a Good Life Lending hard money loan cost on a sample Nebraska deal?",
+     "On a sample deal with a $180,000 purchase, $40,000 rehab, and $280,000 ARV, the 70% ARV cap limits the loan to $196,000. For a 5-month hold with 3 draws and no extension, estimated financing costs are $1,960 origination, $14,700 interest at 18% interest-only, and $750 in draw fees, for $17,410. The 60-day minimum interest applies if the loan is paid off sooner. Actual deals vary and are subject to underwriting."),
+    ("Does Good Life Lending offer long-term rental loans or owner-occupied loans?",
+     "No. Good Life Lending does not offer long-term rental loans, owner-occupied loans, or consumer loans. If you refinance and keep the house, that long-term loan comes from another lender."),
+    ("Do you do a hard credit pull?",
+     "No. We use a soft credit pull only. We still look at credit, along with the cash in the deal and the opportunity."),
+]
+
+
+def vs_bank_loans(ctx):
+    page, write, D = ctx["page"], ctx["write"], ctx["DOMAIN"]
+    slug = "hard-money-vs-bank-loans-nebraska"
+    title = "Hard Money vs Bank Loans in Nebraska | Good Life Lending"
+    desc = "Compare Nebraska hard money loans and traditional bank loans: closing speed, rehab draws, property condition, credit, cost, term, and when each option fits."
+    rows = [
+        ("Closing speed", "Often 25-40+ days, depending on the bank and the file.", "As little as 5 days from approval to funding. Title and appraisal timing can move that a little."),
+        ("Rehab draws", "Many banks do not fund a rehab holdback with draws.", "Purchase money funds at closing. Rehab is usually held back and released in draws. Each draw is $250."),
+        ("Property condition", "Often needs to be livable or close to it.", "Built for houses that need work, if the after-repair numbers make sense."),
+        ("Credit check", "Typically a hard pull, plus income and debt-to-income review.", "Soft credit pull only. Decent credit is still required, along with real cash in the deal and a solid opportunity."),
+        ("Interest rate and fees", "Usually a lower rate and a different fee structure. Ask the bank for a written quote.", "18% interest-only, 60-day minimum interest. Origination 1 point ($1,000 minimum). $250 per rehab draw. No junk or hidden underwriting fees."),
+        ("Loan term", "Often years, sometimes decades, depending on the product.", "6 months. A 90-day extension is available for 1 point ($1,000 minimum)."),
+        ("Exit strategy", "Often a long-term hold, rental, or owner-occupied stay.", "Sell, or refinance with another lender. Good Life Lending does not offer the long-term rental loan."),
+        ("Owner-occupied eligibility", "Yes, for consumer mortgages that fit bank rules.", "No. Business-purpose investment loans only. No owner-occupied loans and no consumer loans."),
+    ]
+    table_rows = "\n".join(
+        f"            <tr><td>{H.escape(k)}</td><td>{H.escape(bank)}</td><td>{H.escape(gll)}</td></tr>"
+        for k, bank, gll in rows)
+    body = _hero("Hard Money vs Bank Loans in Nebraska",
+                 "A hard money loan is short-term investor financing. A bank loan is usually cheaper and slower. The right choice depends on the property, the timeline, and whether you plan to live in the house or hold it long term.",
+                 "Investor Comparison") + f"""
+  <main>
+    <section id="answers" class="answer-section">
+      <div class="container">
+        <p class="section-eyebrow">Direct answers</p>
+        <h2 class="section-title">Which loan fits the deal</h2>
+        <div class="answer-grid">
+          <article class="answer-card">
+            <h3>The difference</h3>
+            <p>Hard money is short-term, business-purpose financing for an investment property. A bank loan is usually longer-term, lower cost, and slower to close, with more rules on income and property condition.</p>
+          </article>
+          <article class="answer-card">
+            <h3>When hard money can fit</h3>
+            <p>A Nebraska investment deal that needs rehab, a fast close, or a short hold. Good Life Lending terms: up to 90% of purchase plus 100% of rehab, capped at 70% ARV. 18% interest-only. 6-month term. Soft credit pull only.</p>
+          </article>
+          <article class="answer-card">
+            <h3>When a bank is the better fit</h3>
+            <p>A long-term hold or rental, a turnkey stabilized property, a slower closing timeline, or an owner-occupied purchase. Good Life Lending does not offer those loans.</p>
+          </article>
+        </div>
+        <p class="related-links">See <a href="/loan-terms-faq">loan terms</a>, the <a href="/hard-money-loan-calculator">loan cost calculator</a>, the <a href="/nebraska-fix-and-flip-loan-guide">fix and flip loan guide</a>, the <a href="/pre-qualify">60-second check</a>, or <a href="/apply">apply for a loan</a>.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <p class="section-eyebrow">Side by side</p>
+        <h2 class="section-title">Hard money vs a traditional bank loan</h2>
+        <p class="section-lead">This table compares a typical bank process with Good Life Lending's current business-purpose terms. Bank products vary. Ask any lender for a written quote on your deal.</p>
+        <div class="compare-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr><th>Topic</th><th>Traditional bank loan</th><th>Good Life Lending hard money</th></tr>
+            </thead>
+            <tbody>
+{table_rows}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section style="background:var(--bg-light);">
+      <div class="container prose" style="max-width:820px;">
+        <h2 class="section-title">When a traditional bank loan is the better fit</h2>
+        <p>Hard money is not the right tool for every Nebraska deal. A bank loan is often the better fit when:</p>
+        <ul>
+          <li><strong>You plan a long-term hold or rental.</strong> A 6-month interest-only loan is built to be paid off. If you want to keep the house for years, a long-term bank or rental loan from another lender is usually the cheaper path.</li>
+          <li><strong>The property is turnkey and stabilized.</strong> If the house is already livable and you do not need rehab draws, you may not need to pay for short-term investor financing.</li>
+          <li><strong>You can wait on a slower close.</strong> If the seller is fine with 25-40+ days and the file is clean, a bank timeline can work and usually costs less.</li>
+          <li><strong>You will live in the house.</strong> Owner-occupied purchases belong with a consumer mortgage lender. Good Life Lending does not make owner-occupied loans or consumer loans.</li>
+        </ul>
+        <p>If the deal is a short-term investment project, the house needs work, or the close has to happen quickly, hard money can be the tool that matches the job. The margin still has to cover the higher cost.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container prose" style="max-width:820px;">
+        <p class="section-eyebrow">Worked example</p>
+        <h2 class="section-title">Sample Nebraska investor cost, using current terms</h2>
+        <p>This example uses a $180,000 purchase, a $40,000 rehab budget, and a $280,000 after-repair value. Hold time is 5 months. The investor expects 3 rehab draws and does not take the extension. These are Good Life Lending terms: 18% interest-only, 1 point origination ($1,000 minimum), 60-day minimum interest, and a $250 draw fee.</p>
+        <ul>
+          <li>90% of purchase plus rehab: 0.90 x $180,000 + $40,000 = $202,000</li>
+          <li>70% of ARV: 0.70 x $280,000 = $196,000</li>
+          <li>Max loan amount: the lesser of those two figures, so $196,000. The 70% ARV cap is the binding limit.</li>
+          <li>Origination: 1% of $196,000 = $1,960 (above the $1,000 minimum)</li>
+          <li>Monthly interest-only payment: $196,000 x 0.18 / 12 = $2,940</li>
+          <li>Total estimated interest for 5 months: $2,940 x 5 = $14,700. The 60-day minimum does not add extra interest here because the hold is longer than 2 months.</li>
+          <li>Rehab draw fees: 3 x $250 = $750</li>
+          <li>Total estimated financing cost: $1,960 + $14,700 + $750 = $17,410</li>
+        </ul>
+        <p>If the same loan paid off in 30 days, the 60-day minimum would still charge 2 months of interest. Title, insurance, and other closing costs are extra. Every deal is subject to underwriting. This is not a commitment to lend.</p>
+        <p>Run your own numbers on the <a href="/hard-money-loan-calculator">loan cost calculator</a>, read the full <a href="/loan-terms-faq">loan terms</a>, or start with the <a href="/pre-qualify">60-second check</a>.</p>
+      </div>
+    </section>
+
+    <section id="faq" style="background:var(--bg-light);">
+      <div class="container">
+        <p class="section-eyebrow">Common Questions</p>
+        <h2 class="section-title">Hard money vs bank loan FAQs</h2>
+        <div class="faq-list">
+{_faq_html(VS_BANK_FAQS)}
+        </div>
+      </div>
+    </section>
+
+    <section id="cta">
+      <div class="container">
+        <h2>Have a Nebraska Investment Deal?</h2>
+        <p>Tell us about the property and your plan. If a short-term business-purpose loan is a fit, we'll move fast. If a bank loan is the better path, we'll say so.</p>
+        <div class="cta-group">
+          <a href="{ctx['APPLY_URL']}" class="btn btn-gold">Apply for a Loan</a>
+          <a href="/pre-qualify" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.4);">Do You Qualify?</a>
+        </div>
+      </div>
+    </section>
+  </main>"""
+    write(f"{slug}.html", page(slug, title, desc, body, ld=[
+        _org_ld(ctx, f"{D}/{slug}", "Good Life Lending comparison of Nebraska hard money loans and traditional bank loans for real estate investors."),
+        _faq_ld(VS_BANK_FAQS),
+        _crumbs(D, slug, "Hard Money vs Bank Loans"),
+    ]))
+
+
 def build_extra(ctx):
     portal_login(ctx)
     guide(ctx)
@@ -797,3 +939,4 @@ def build_extra(ctx):
     calculator(ctx)
     brrrr_loans(ctx)
     ground_up_loans(ctx)
+    vs_bank_loans(ctx)
