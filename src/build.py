@@ -791,11 +791,12 @@ def market_answer_block(place, slug=""):
     nebraska_link = ""
     if slug != "hard-money-lenders-nebraska":
         nebraska_link = '<a href="/hard-money-lenders-nebraska">Nebraska fix and flip loans</a>, '
+    location = "Nebraska" if place == "Nebraska" else f"{H.escape(place)}, Nebraska"
     return f"""    <section id="answers" class="answer-section">
       <div class="container">
         <p class="section-eyebrow">Direct answers</p>
         <h2 class="section-title">{H.escape(place)} hard money loan answers</h2>
-        <p class="section-lead">Good Life Lending is a direct Nebraska hard money lender. In {H.escape(place)}, Nebraska, we fund business-purpose fix and flip loans and the purchase and rehab phase of BRRRR. We do not offer long-term rental loans, owner-occupied loans, or consumer loans.</p>
+        <p class="section-lead">Good Life Lending is a direct Nebraska hard money lender. In {location}, we fund business-purpose fix and flip loans and the purchase and rehab phase of BRRRR. We do not offer long-term rental loans, owner-occupied loans, or consumer loans.</p>
         <div class="answer-grid">
           <article class="answer-card">
             <h3>Loan terms</h3>
