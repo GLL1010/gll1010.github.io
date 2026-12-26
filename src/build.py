@@ -28,7 +28,7 @@ PHONE_TEL = "402-770-7950"
 GOOGLE_ADS_ID = "AW-17759696515"
 OUTBOUND_CLICK_LABEL = "9U0HCNW9v84bEIPtvZRC"
 EMAIL = "josh@goodlife-lending.com"
-LASTMOD = "2026-12-24"
+LASTMOD = "2026-12-26"
 # IndexNow ownership key. The matching file is written to docs/<key>.txt at build time.
 INDEXNOW_KEY = "186dbf56bfcfa85fc67b53c5d9ad32b3"
 import hashlib
@@ -40,6 +40,15 @@ CSS_VERSION = hashlib.md5(open(os.path.join(os.path.dirname(os.path.abspath(__fi
 # script (OUTBOUND_CLICK_SCRIPT). It uses this same gtag() and does not add
 # an Ads config, because config sends an Ads page view even with
 # send_page_view set to false.
+#
+# Keep the direct gtag.js snippet AND gtag('config', 'G-235FJNCR9P').
+# GTM-KV8DJBX7 also has a Google tag for the same GA4 ID, but a Dec 26 2026
+# headless check found only one GA4 page_view collect on the live homepage.
+# Removing the direct config (or the whole gtag.js snippet) stopped custom
+# gtag('event', ...) calls such as apply_click from reaching GA4. GTM's
+# Google tag did not forward those dataLayer commands. The inline Ads
+# conversion still fired after GTM auto-loaded AW-17759696515, but the new
+# GA4 events need the direct config.
 # ---------------------------------------------------------------------------
 HEAD_TRACKING = """<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-235FJNCR9P"></script>
@@ -134,6 +143,207 @@ def outbound_click_script():
 </script>"""
 
 OUTBOUND_CLICK_SCRIPT = outbound_click_script()
+
+# Persist landing UTMs / click IDs for the session, pass UTMs through to Lendr
+# Apply and proof-of-funds links, and send GA4 events that GTM does not cover.
+# Does not call preventDefault, so existing GTM click triggers keep working.
+ATTRIBUTION_AND_EVENTS_SCRIPT = r"""<!-- Attribution pass-through to Lendr + GA4 events -->
+<script>
+(function () {
+  var STORE_KEY = "gll_attr";
+  var LEAD_KEY = "gll_generate_lead";
+  var CALC_KEY = "gll_calculator_use";
+  var ATTR_PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "gbraid", "wbraid", "fbclid"];
+  var UTM_PASS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+
+  function isSiteHost(host) {
+    host = (host || "").toLowerCase();
+    return host === "goodlife-lending.com" || host === "www.goodlife-lending.com" || host === location.hostname.toLowerCase();
+  }
+
+  function readStore() {
+    try { return JSON.parse(sessionStorage.getItem(STORE_KEY) || "{}") || {}; }
+    catch (err) { return {}; }
+  }
+
+  function writeStore(obj) {
+    try { sessionStorage.setItem(STORE_KEY, JSON.stringify(obj)); } catch (err) {}
+  }
+
+  function captureLanding() {
+    var stored = readStore();
+    var params = new URLSearchParams(location.search);
+    var fresh = false;
+    var i, key, value;
+    for (i = 0; i < ATTR_PARAMS.length; i++) {
+      if (params.get(ATTR_PARAMS[i])) { fresh = true; break; }
+    }
+    if (fresh) {
+      for (i = 0; i < ATTR_PARAMS.length; i++) {
+        key = ATTR_PARAMS[i];
+        value = params.get(key);
+        if (value) stored[key] = value;
+        else delete stored[key];
+      }
+    }
+    try {
+      if (document.referrer) {
+        var ref = new URL(document.referrer);
+        if (!isSiteHost(ref.hostname)) stored.referrer_host = ref.hostname.toLowerCase();
+      }
+    } catch (err) {}
+    writeStore(stored);
+  }
+
+  function passThroughParams() {
+    var stored = readStore();
+    var out = {};
+    var any = false;
+    var i, key;
+    for (i = 0; i < UTM_PASS.length; i++) {
+      key = UTM_PASS[i];
+      if (stored[key]) { out[key] = stored[key]; any = true; }
+    }
+    if (any) return out;
+    if (stored.referrer_host) return { utm_source: stored.referrer_host, utm_medium: "referral" };
+    return null;
+  }
+
+  function pathOf(url) {
+    return (url.pathname || "/").replace(/\/+$/, "") || "/";
+  }
+
+  function isApplyUrl(url) {
+    var host = url.hostname.toLowerCase();
+    var path = pathOf(url);
+    if (isSiteHost(host) && (path === "/apply" || path === "/apply.html")) return true;
+    return host === "portal.goodlife-lending.com" && path.indexOf("/goodlifelending/application") === 0;
+  }
+
+  function isPofUrl(url) {
+    return url.hostname.toLowerCase() === "portal.goodlife-lending.com" && pathOf(url).toLowerCase().indexOf("proof-of-funds") !== -1;
+  }
+
+  function decorateLendrUrl(url) {
+    var extra = passThroughParams();
+    if (!extra) return url;
+    var i, key;
+    for (i = 0; i < UTM_PASS.length; i++) {
+      key = UTM_PASS[i];
+      if (extra[key] && !url.searchParams.has(key)) url.searchParams.set(key, extra[key]);
+    }
+    return url;
+  }
+
+  function linkText(el) {
+    return String(el.innerText || el.textContent || el.getAttribute("aria-label") || el.getAttribute("title") || "").replace(/\s+/g, " ").trim();
+  }
+
+  function sendEvent(name, extra) {
+    if (typeof gtag !== "function") return;
+    var payload = extra || {};
+    payload.page_location = location.href;
+    gtag("event", name, payload);
+  }
+
+  function socialNetwork(url) {
+    var host = url.hostname.toLowerCase();
+    if (host.indexOf("facebook.com") !== -1) return "facebook";
+    if (host.indexOf("instagram.com") !== -1) return "instagram";
+    if (host.indexOf("linkedin.com") !== -1) return "linkedin";
+    if (host === "maps.google.com" || host === "www.google.com" && (url.pathname.indexOf("/maps") === 0 || url.searchParams.has("cid"))) return "google_maps";
+    if (host.indexOf("google.") === 0 && url.pathname.indexOf("/maps") === 0) return "google_maps";
+    return "";
+  }
+
+  function onClick(e) {
+    if (e.button !== 0 && e.button !== 1) return;
+    var el = e.target && e.target.closest && e.target.closest("a[href]");
+    if (!el) return;
+    var href = el.getAttribute("href");
+    if (!href) return;
+
+    if (/^mailto:/i.test(href)) {
+      sendEvent("email_click", { link_url: href, link_text: linkText(el) });
+      return;
+    }
+
+    var url;
+    try { url = new URL(href, location.href); } catch (err) { return; }
+
+    if (isApplyUrl(url) || isPofUrl(url)) {
+      var decorated = decorateLendrUrl(new URL(url.href));
+      if (decorated.href !== url.href) {
+        el.setAttribute("href", decorated.href);
+        url = decorated;
+      }
+    }
+
+    var text = linkText(el);
+    var abs = url.href;
+    var path = pathOf(url);
+
+    if (isApplyUrl(url)) sendEvent("apply_click", { link_url: abs, link_text: text });
+
+    if (url.protocol === "http:" || url.protocol === "https:") {
+      if ((isSiteHost(url.hostname) || href.charAt(0) === "#") && (url.hash === "#contact" || url.hash === "#quote")) {
+        sendEvent("quote_cta_click", { link_url: abs, link_text: text });
+      }
+      if (isSiteHost(url.hostname) && (path === "/pre-qualify" || path === "/pre-qualify.html")) {
+        sendEvent("prequalify_click", { link_url: abs, link_text: text });
+      }
+      var network = socialNetwork(url);
+      if (network) sendEvent("social_click", { link_url: abs, link_text: text, network: network });
+
+      var portalHost = url.hostname.toLowerCase() === "portal.goodlife-lending.com";
+      if (portalHost && !isApplyUrl(url) && !isPofUrl(url)) {
+        sendEvent("portal_login_click", { link_url: abs, link_text: text });
+      }
+      if (isSiteHost(url.hostname) && (path === "/portal-login" || path === "/portal-login.html")) {
+        sendEvent("portal_login_click", { link_url: abs, link_text: text });
+      }
+    }
+  }
+
+  function setupCalculator() {
+    var form = document.getElementById("loan-calculator");
+    if (!form) return;
+    var fired = false;
+    function maybeFire() {
+      if (fired) return;
+      try { if (sessionStorage.getItem(CALC_KEY)) { fired = true; return; } } catch (err) {}
+      fired = true;
+      try { sessionStorage.setItem(CALC_KEY, "1"); } catch (err) {}
+      sendEvent("calculator_use", {});
+    }
+    form.addEventListener("input", maybeFire);
+    form.addEventListener("change", maybeFire);
+  }
+
+  function setupThankYouLead() {
+    var path = pathOf(location);
+    if (path !== "/thank-you" && path !== "/thank-you.html") return;
+    var already = false;
+    try { already = !!sessionStorage.getItem(LEAD_KEY); } catch (err) {}
+    if (already) return;
+    try { sessionStorage.setItem(LEAD_KEY, "1"); } catch (err) {}
+    sendEvent("generate_lead", {});
+  }
+
+  captureLanding();
+  document.addEventListener("click", onClick, true);
+  document.addEventListener("auxclick", onClick, true);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      setupCalculator();
+      setupThankYouLead();
+    });
+  } else {
+    setupCalculator();
+    setupThankYouLead();
+  }
+})();
+</script>"""
 
 # ---------------------------------------------------------------------------
 # GHL embeds (standard inline embed codes). These submit straight into GHL, so
@@ -328,6 +538,7 @@ def page(path, title, description, body, *, canonical=None, extra_head="", ld=No
 
 {FORM_EMBED_JS if embeds else ''}
 {OUTBOUND_CLICK_SCRIPT}
+{ATTRIBUTION_AND_EVENTS_SCRIPT}
 {BODY_CLOSE_TRACKING}
 </body>
 </html>
@@ -1099,7 +1310,40 @@ def build_pages():
     # /apply: immediate redirect to the Lendr application. No GHL Loan Request
     # embed and no GHL external-tracking.js: the iframe would keep people here,
     # and that script is parser-blocking, so either one would delay the redirect.
-    redirect("apply.html", APPLY_URL, robots="noindex, follow")
+    # Query strings on /apply still forward. If the visitor already stored UTMs
+    # on another page, this stub appends them before sending the browser to Lendr.
+    write("apply.html", f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" />
+<title>Redirecting…</title>
+<link rel="canonical" href="{APPLY_URL}" />
+<meta name="robots" content="noindex, follow" />
+<meta http-equiv="refresh" content="0; url={APPLY_URL}" />
+<script>
+(function () {{
+  var url = new URL("{APPLY_URL}");
+  var incoming = new URLSearchParams(location.search);
+  incoming.forEach(function (value, key) {{ url.searchParams.set(key, value); }});
+  try {{
+    var stored = JSON.parse(sessionStorage.getItem("gll_attr") || "{{}}") || {{}};
+    var keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+    var any = false;
+    var i, key;
+    for (i = 0; i < keys.length; i++) {{ if (stored[keys[i]]) any = true; }}
+    if (any) {{
+      for (i = 0; i < keys.length; i++) {{
+        key = keys[i];
+        if (stored[key] && !url.searchParams.has(key)) url.searchParams.set(key, stored[key]);
+      }}
+    }} else if (stored.referrer_host) {{
+      if (!url.searchParams.has("utm_source")) url.searchParams.set("utm_source", stored.referrer_host);
+      if (!url.searchParams.has("utm_medium")) url.searchParams.set("utm_medium", "referral");
+    }}
+  }} catch (err) {{}}
+  location.replace(url.href + location.hash);
+}})();
+</script>
+</head><body><p>This page has moved to <a href="{APPLY_URL}">{APPLY_URL}</a>.</p></body></html>
+""")
 
     # /pre-qualify: Borrower Scorecard, verbatim from the GHL custom code element
     prequalify_body = f"""  <header class="page-hero">
