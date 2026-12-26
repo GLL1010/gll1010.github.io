@@ -4,5 +4,28 @@
 <link rel="canonical" href="https://portal.goodlife-lending.com/goodlifelending/application" />
 <meta name="robots" content="noindex, follow" />
 <meta http-equiv="refresh" content="0; url=https://portal.goodlife-lending.com/goodlifelending/application" />
-<script>location.replace("https://portal.goodlife-lending.com/goodlifelending/application" + location.search + location.hash);</script>
+<script>
+(function () {
+  var url = new URL("https://portal.goodlife-lending.com/goodlifelending/application");
+  var incoming = new URLSearchParams(location.search);
+  incoming.forEach(function (value, key) { url.searchParams.set(key, value); });
+  try {
+    var stored = JSON.parse(sessionStorage.getItem("gll_attr") || "{}") || {};
+    var keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+    var any = false;
+    var i, key;
+    for (i = 0; i < keys.length; i++) { if (stored[keys[i]]) any = true; }
+    if (any) {
+      for (i = 0; i < keys.length; i++) {
+        key = keys[i];
+        if (stored[key] && !url.searchParams.has(key)) url.searchParams.set(key, stored[key]);
+      }
+    } else if (stored.referrer_host) {
+      if (!url.searchParams.has("utm_source")) url.searchParams.set("utm_source", stored.referrer_host);
+      if (!url.searchParams.has("utm_medium")) url.searchParams.set("utm_medium", "referral");
+    }
+  } catch (err) {}
+  location.replace(url.href + location.hash);
+})();
+</script>
 </head><body><p>This page has moved to <a href="https://portal.goodlife-lending.com/goodlifelending/application">https://portal.goodlife-lending.com/goodlifelending/application</a>.</p></body></html>
