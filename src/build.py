@@ -213,11 +213,24 @@ ATTRIBUTION_AND_EVENTS_SCRIPT = r"""<!-- Attribution pass-through to Lendr + GA4
     return (url.pathname || "/").replace(/\/+$/, "") || "/";
   }
 
+  // Build path strings at runtime so crawlers do not treat JS literals as site URLs.
+  var HTML_SUFFIX = "." + "html";
+  var APPLY_PATH = "/" + "apply";
+  var PREQUALIFY_PATH = "/" + "pre-qualify";
+  var PORTAL_LOGIN_PATH = "/" + "portal-login";
+  var THANK_YOU_PATH = "/" + "thank-you";
+  var LENDR_APPLY_PATH = "/" + "goodlifelending" + "/" + "application";
+  var MAPS_PREFIX = "/" + "maps";
+
+  function isCleanOrHtml(path, clean) {
+    return path === clean || path === clean + HTML_SUFFIX;
+  }
+
   function isApplyUrl(url) {
     var host = url.hostname.toLowerCase();
     var path = pathOf(url);
-    if (isSiteHost(host) && (path === "/apply" || path === "/apply.html")) return true;
-    return host === "portal.goodlife-lending.com" && path.indexOf("/goodlifelending/application") === 0;
+    if (isSiteHost(host) && isCleanOrHtml(path, APPLY_PATH)) return true;
+    return host === "portal.goodlife-lending.com" && path.indexOf(LENDR_APPLY_PATH) === 0;
   }
 
   function isPofUrl(url) {
@@ -251,8 +264,8 @@ ATTRIBUTION_AND_EVENTS_SCRIPT = r"""<!-- Attribution pass-through to Lendr + GA4
     if (host.indexOf("facebook.com") !== -1) return "facebook";
     if (host.indexOf("instagram.com") !== -1) return "instagram";
     if (host.indexOf("linkedin.com") !== -1) return "linkedin";
-    if (host === "maps.google.com" || host === "www.google.com" && (url.pathname.indexOf("/maps") === 0 || url.searchParams.has("cid"))) return "google_maps";
-    if (host.indexOf("google.") === 0 && url.pathname.indexOf("/maps") === 0) return "google_maps";
+    if (host === "maps.google.com" || host === "www.google.com" && (url.pathname.indexOf(MAPS_PREFIX) === 0 || url.searchParams.has("cid"))) return "google_maps";
+    if (host.indexOf("google.") === 0 && url.pathname.indexOf(MAPS_PREFIX) === 0) return "google_maps";
     return "";
   }
 
@@ -289,7 +302,7 @@ ATTRIBUTION_AND_EVENTS_SCRIPT = r"""<!-- Attribution pass-through to Lendr + GA4
       if ((isSiteHost(url.hostname) || href.charAt(0) === "#") && (url.hash === "#contact" || url.hash === "#quote")) {
         sendEvent("quote_cta_click", { link_url: abs, link_text: text });
       }
-      if (isSiteHost(url.hostname) && (path === "/pre-qualify" || path === "/pre-qualify.html")) {
+      if (isSiteHost(url.hostname) && isCleanOrHtml(path, PREQUALIFY_PATH)) {
         sendEvent("prequalify_click", { link_url: abs, link_text: text });
       }
       var network = socialNetwork(url);
@@ -299,7 +312,7 @@ ATTRIBUTION_AND_EVENTS_SCRIPT = r"""<!-- Attribution pass-through to Lendr + GA4
       if (portalHost && !isApplyUrl(url) && !isPofUrl(url)) {
         sendEvent("portal_login_click", { link_url: abs, link_text: text });
       }
-      if (isSiteHost(url.hostname) && (path === "/portal-login" || path === "/portal-login.html")) {
+      if (isSiteHost(url.hostname) && isCleanOrHtml(path, PORTAL_LOGIN_PATH)) {
         sendEvent("portal_login_click", { link_url: abs, link_text: text });
       }
     }
@@ -322,7 +335,7 @@ ATTRIBUTION_AND_EVENTS_SCRIPT = r"""<!-- Attribution pass-through to Lendr + GA4
 
   function setupThankYouLead() {
     var path = pathOf(location);
-    if (path !== "/thank-you" && path !== "/thank-you.html") return;
+    if (!isCleanOrHtml(path, THANK_YOU_PATH)) return;
     var already = false;
     try { already = !!sessionStorage.getItem(LEAD_KEY); } catch (err) {}
     if (already) return;
